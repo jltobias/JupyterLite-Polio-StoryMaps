@@ -1,6 +1,6 @@
 # References and attributions
 
-This bibliography supports the selected historical milestones in the StoryMap. It is a focused starting point for further reading, not an exhaustive review of poliomyelitis research. Historical facts are paraphrased; no source-page prose, photographs, or illustrations are reproduced.
+This bibliography supports the StoryMap’s historical milestones. Each stop links to the material behind its account. The five archival images have separate item records, dates, creator credits and reuse terms. [Archive image credits](assets/tour/README.md)
 
 ### Search and selection notes
 
@@ -101,6 +101,8 @@ The project bundles Leaflet 1.9.4 to display milestone locations. [Leaflet licen
 ### D3 and Natural Earth
 
 The atlas uses D3 Array, D3 DSV and D3 Geo. The vendored distributions include the ISC notices for Mike Bostock's D3 modules and the Charles Karney GeographicLib notice for D3 Geo. Country geometry is derived from Natural Earth, 1:110m Admin 0 Countries, v5.1.2 (public domain). [Software notices](storymap/vendor/) · [Boundary source](https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_110m_admin_0_countries.geojson) · [Natural Earth terms](https://www.naturalearthdata.com/about/terms-of-use/)
+
+The tour’s default shaded-relief layer uses Natural Earth’s public-domain *1:50m Gray Earth with Shaded Relief, Hypsography, and Flat Water*. The project reprojected the raster to Web Mercator and tinted it for the historical locator map. Its land-boundary overlay uses 1:50m Admin 0 Boundary Lines – Land from the v5.1.2 distribution. [Land borders](https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_50m_admin_0_boundary_lines_land.geojson) · [Natural Earth raster](https://www.naturalearthdata.com/downloads/50m-raster-data/50m-gray-earth/) · [Public-domain terms](https://www.naturalearthdata.com/about/terms-of-use/)
 
 ### OpenStreetMap
 

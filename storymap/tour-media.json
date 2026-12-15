@@ -1,0 +1,47 @@
+{
+  "early-description": {
+    "src": "../assets/tour/underwood-1789.jpg",
+    "alt": "A printed title page with Michael Underwood's name, a London imprint and a handwritten inscription.",
+    "caption": "Michael Underwood's A Treatise on the Diseases of Children, volume I, published in London in 1789.",
+    "credit": "Michael Underwood · Wellcome Collection",
+    "sourceUrl": "https://wellcomecollection.org/works/eufyy5ts/items?canvas=7",
+    "license": "Public Domain Mark",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "heine": {
+    "src": "../assets/tour/heine-1856.jpg",
+    "alt": "A lithograph of Jakob Heine seated with one hand resting on a book.",
+    "caption": "Christian Pfann made this portrait of Jakob Heine in 1856, sixteen years after Heine's study.",
+    "credit": "Christian Pfann · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jakob_Heine.jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Jakob_Heine.jpg#Licensing"
+  },
+  "epidemic": {
+    "src": "../assets/tour/new-york-1916.png",
+    "alt": "An archival chart traces reported cases and deaths across June through October, with a peak in summer.",
+    "caption": "New York City's health department charted reported poliomyelitis cases and deaths during the 1916 epidemic.",
+    "credit": "Department of Health of New York City · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:1916_New_York_polio_epidemic_chart.png",
+    "license": "U.S. public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:1916_New_York_polio_epidemic_chart.png#Licensing"
+  },
+  "salk": {
+    "src": "../assets/tour/salk-vial.jpg",
+    "alt": "A museum photograph of three labeled glass vaccine vials alongside a syringe.",
+    "caption": "Vials from Salk's early vaccine tests. The Smithsonian dates the vaccine to 1952, before the national field trial.",
+    "credit": "Smithsonian National Museum of American History · Gift of The National Foundation for Infantile Paralysis",
+    "sourceUrl": "https://www.si.edu/object/salk-polio-vaccine-saukett-strain:nmah_874831",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "gpei": {
+    "src": "../assets/tour/geneva-2011.jpg",
+    "alt": "Bill Gates and WHO Director-General Margaret Chan sit alongside other panelists at a meeting table.",
+    "caption": "The eradication effort in later years. Margaret Chan and Bill Gates discuss polio during the 2011 World Health Assembly in Geneva.",
+    "credit": "Eric Bridiers / U.S. Mission Geneva · resized",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:WHO_Director_General_Chan_and_Bill_Gates_Lead_Discussion_on_Polio_in_Geneva.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+  }
+}

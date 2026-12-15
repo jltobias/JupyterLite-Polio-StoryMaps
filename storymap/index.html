@@ -1,24 +1,85 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Explore reported paralytic polio cases on historical maps and follow the milestones of polio vaccination and eradication.">
-  <title>Polio in place and time | A public health atlas</title>
+  <meta name="theme-color" content="#0a2530">
+  <title>Polio in place and time | Map tour and case atlas</title>
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip" href="#atlas">Skip to atlas</a>
-  <header class="site-bar">
-    <a class="brand" href="#atlas"><span class="brand-mark" aria-hidden="true">◎</span> Polio atlas</a>
-    <nav aria-label="StoryMap sections"><a href="#atlas">Case atlas</a><a href="#milestones">Timeline</a><a href="#sources">Sources</a></nav>
-  </header>
+  <a class="skip" href="#story-title">Skip to the selected story</a>
   <main>
-    <div class="atlas-layout" id="atlas">
+    <section id="milestones" aria-label="Polio history map tour">
+      <div class="tour-shell" id="tour-shell">
+        <header class="masthead">
+          <a class="brand" href="#milestones"><strong>Polio 1789–2026</strong><span>In place and time</span></a>
+          <nav class="site-links" aria-label="Project navigation">
+            <a class="atlas-shortcut" href="#atlas">Case atlas <span aria-hidden="true">↓</span></a>
+            <a href="../book/">Book</a><a href="../lite/lab/index.html">Lab</a><a href="#sources">Sources</a>
+          </nav>
+        </header>
+        <nav class="tour-band" aria-label="Historical timeline, 1789 to 2026">
+          <div class="timeline-heading">
+            <span class="kicker">Timeline</span>
+            <strong id="tour-year">1789</strong>
+            <span id="tour-current-title">An early clinical description</span>
+            <span class="timeline-extent">1789 <span aria-hidden="true">—</span> 2026</span>
+          </div>
+          <label class="sr-only" for="tour-slider">Choose a historical stop in chronological order</label>
+          <input type="range" id="tour-slider" min="0" max="16" value="0" step="1">
+          <div class="event-strip" id="tour-strip" role="group" aria-label="Tour stops"></div>
+        </nav>
+        <div class="tour-workspace">
+          <article class="tour-story" aria-labelledby="story-title">
+            <div class="story-scroll">
+              <div class="story-meta"><span class="kicker">The map tour</span><span id="stop-counter"></span></div>
+              <p class="story-year" id="stop-year">1789</p>
+              <h1 id="story-title" tabindex="-1">An early clinical description</h1>
+              <figure class="tour-photo" id="tour-photo" hidden>
+                <a id="tour-image-link"><img id="tour-image" alt=""></a>
+                <figcaption><span id="tour-caption"></span><span id="tour-credit"></span></figcaption>
+              </figure>
+              <dl class="story-place"><dt class="kicker">Location</dt><dd id="stop-place"></dd></dl>
+              <p class="story-summary" id="stop-summary"></p>
+              <section class="stop-count" id="stop-count-panel" aria-labelledby="stop-count-heading" hidden>
+                <h2 id="stop-count-heading">Worldwide surveillance in <span id="stop-count-year"></span></h2>
+                <strong id="stop-world-total"></strong>
+                <p>Reported paralytic polio cases worldwide that year. <a href="https://ourworldindata.org/grapher/the-number-of-reported-paralytic-polio-cases">WHO via Our World in Data</a></p>
+              </section>
+              <a id="stop-case-link" class="case-link" href="#atlas" hidden></a>
+              <h2 class="source-label">Sources for this stop</h2>
+              <ul class="stop-sources" id="stop-sources"></ul>
+              <p class="tour-status" id="tour-status" role="status">Loading the tour…</p>
+            </div>
+            <div class="tour-controls">
+              <button id="tour-previous" type="button" disabled><span aria-hidden="true">←</span> Previous</button>
+              <span id="tour-progress" aria-live="polite" aria-atomic="true"></span>
+              <button id="tour-next" type="button">Next <span aria-hidden="true">→</span></button>
+            </div>
+          </article>
+          <section class="tour-map" aria-label="Historical milestone locator map">
+            <div id="map" aria-label="Map of places featured in the polio history tour"></div>
+            <div class="map-tools">
+              <span class="map-tag">Milestone locations</span>
+              <div class="map-actions">
+                <button id="tour-fullscreen" type="button" aria-pressed="false">Full screen</button>
+                <button id="tour-overview" type="button">World view</button>
+              </div>
+            </div>
+            <div class="map-caption"><span class="kicker">Current stop</span><strong id="map-caption-place"></strong><small>Approximate historical location</small></div>
+          </section>
+        </div>
+      </div>
+    </section>
+    <section id="atlas" class="case-section" aria-labelledby="page-title">
+      <nav class="section-nav" aria-label="Atlas navigation"><a href="#milestones">← Map tour</a><a href="#country-table">Country table ↓</a></nav>
+    <div class="atlas-layout">
       <section class="atlas-intro" aria-labelledby="page-title">
         <p class="eyebrow">Global surveillance · 1980–2023</p>
-        <h1 id="page-title">Polio in place <em>and time</em></h1>
+        <h2 id="page-title">The polio <em>case atlas</em></h2>
         <p class="intro">In 1980, health authorities reported 52,630 cases of paralytic polio worldwide. By 2023, they reported 536. Follow the years between those two counts.</p>
         <figure class="trend">
           <figcaption>Worldwide reported cases</figcaption>
@@ -26,7 +87,7 @@
           <svg id="trend-chart" viewBox="0 0 298 85" role="img" aria-label="Worldwide reported cases over time"></svg>
           <div class="chart-dates"><span>1980</span><span>2023</span></div>
         </figure>
-        <a class="chapter-link" href="#milestones">Follow the historical timeline <span aria-hidden="true">↓</span></a>
+        <a class="chapter-link" href="#milestones">Return to the map tour <span aria-hidden="true">↑</span></a>
       </section>
       <section class="atlas-panel" aria-labelledby="atlas-heading">
         <header class="atlas-heading"><p class="eyebrow">Country atlas</p><h2 id="atlas-heading">Reported cases of paralytic polio</h2></header>
@@ -37,8 +98,8 @@
         </div>
         <div class="plot-wrap">
           <svg id="case-map" viewBox="0 0 800 386" role="img" aria-label="Country map of reported paralytic polio cases. The country table below gives the values."><defs>
-            <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#e5e4df"/><path d="M-1 1l2-2M0 5l5-5M4 6l2-2" stroke="#b5b4a8" stroke-width="1.1"/></pattern>
-            <linearGradient id="ocean" x2="0.8" y2="1"><stop stop-color="#e6f1ed"/><stop offset="1" stop-color="#bfdad8"/></linearGradient>
+            <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#dfe2dd"/><path d="M-1 1l2-2M0 5l5-5M4 6l2-2" stroke="#98a49f" stroke-width="1.1"/></pattern>
+            <linearGradient id="ocean" x2="0.8" y2="1"><stop stop-color="#eaf0ed"/><stop offset="1" stop-color="#c3d4d2"/></linearGradient>
           </defs><g id="map-ground"></g><g id="map-columns"></g></svg>
           <div class="map-inspect" id="map-inspect" aria-live="polite">Select a country on the map or open the country table.</div>
         </div>
@@ -56,23 +117,16 @@
       <p><a href="../data/polio_cases.csv" download>Download the full case series (CSV)</a></p>
       <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable country table"><table><caption id="table-caption">Reported cases by country or territory</caption><thead><tr><th scope="col">Country or territory</th><th scope="col">Reported cases</th></tr></thead><tbody id="country-rows"></tbody></table></div>
     </details>
-    <section id="milestones" class="history-intro"><p class="eyebrow">Historical timeline · 1789–2026</p><h2>The milestones behind the maps</h2><p>The clinical record starts long before global surveillance. Follow the timeline from an early description in London through vaccine trials, regional certification and the January 2026 Western Pacific surveillance bulletin. Pins mark places associated with each story.</p></section>
-    <section class="story-layout" aria-label="Historical timeline and milestone map">
-      <div class="timeline-panel"><div id="timeline" class="timeline"><p class="loading">Loading sourced milestones…</p></div></div>
-      <aside class="map-panel" aria-label="Map of milestone locations">
-        <div class="map-heading"><h2>Milestone locations</h2></div>
-        <div id="map" aria-label="Map of approximate milestone locations"></div>
-        <p class="map-credit">Boundaries by <a href="https://www.naturalearthdata.com/">Natural Earth</a>. Optional street map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p>
-        <div id="selected-stop" class="selected-stop" aria-live="polite"></div>
-      </aside>
     </section>
     <section class="sources" id="sources"><p class="eyebrow">Sources and attribution</p><h2>Reading the atlas</h2>
       <p>National surveillance authorities supplied the underlying counts. Our World in Data (OWID) processed the World Health Organization’s 2019 historical dataset and 2024 surveillance data, including GPEI’s circulating vaccine-derived case counts. This atlas maps the country extract and charts the published world series. Detection, reporting and population size affect comparisons. <a href="https://ourworldindata.org/grapher/the-number-of-reported-paralytic-polio-cases">Data and original sources</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/igo/">WHO originals under CC BY-NC-SA 3.0 IGO</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Teaching adaptation under CC BY-NC-SA 4.0</a>.</p>
       <p>Country outlines use Natural Earth’s public-domain 1:110m Admin 0 Countries, version 5.1.2. We retained country names, codes and label positions, and rounded the coordinates. Modern boundaries apply to every year. <a href="https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_110m_admin_0_countries.geojson">Original boundaries</a> · <a href="https://www.naturalearthdata.com/about/terms-of-use/">Terms of use</a>.</p>
-      <p>Each timeline stop links to its historical sources. <a href="../REFERENCES.md">Historical bibliography</a> · <a href="../data/README.md">Dataset provenance</a>.</p>
+      <p>The tour’s relief map uses Natural Earth’s public-domain 1:50m Gray Earth raster, reprojected to Web Mercator and tinted for the locator map. The tour overlays 1:50m Admin 0 Boundary Lines – Land. The optional street map uses © OpenStreetMap contributors. <a href="https://www.naturalearthdata.com/downloads/50m-raster-data/50m-gray-earth/">Relief source</a> · <a href="https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_50m_admin_0_boundary_lines_land.geojson">Land borders</a> · <a href="https://www.openstreetmap.org/copyright">Street map license</a>.</p>
+      <p>Archival images are credited beside each item. Later photographs carry their own dates. <a href="https://github.com/jltobias/JupyterLite-Polio-StoryMaps/blob/main/assets/tour/README.md">Image credits and reuse</a> · <a href="../REFERENCES.md">Historical bibliography</a> · <a href="../data/README.md">Dataset provenance</a>.</p>
     </section>
   </main>
   <footer class="site-footer"><a href="https://github.com/jltobias/JupyterLite-Polio-StoryMaps">Project repository</a><a href="../book/">Read the Jupyter Book</a><a href="../lite/lab/index.html">Open JupyterLite Lab</a><a href="#atlas">Back to the atlas ↑</a></footer>
+  <noscript><p class="no-js">Explore the <a href="../book/">Jupyter Book</a> for figures and stories, or enable JavaScript for the interactive maps.</p></noscript>
   <script src="vendor/d3-array.min.js"></script><script src="vendor/d3-geo.min.js"></script><script src="vendor/d3-dsv.min.js"></script>
   <script src="atlas.js"></script><script src="vendor/leaflet/leaflet.js"></script><script src="app.js"></script>
 </body>
