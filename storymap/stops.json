@@ -1,0 +1,227 @@
+[
+  {
+    "id": "early-description",
+    "year": "1789",
+    "title": "An early clinical description",
+    "place": "London, United Kingdom",
+    "lat": 51.5074,
+    "lon": -0.1278,
+    "summary": "Physician Michael Underwood published an account of weakness in the lower limbs, later recognized as one of the earliest clinical descriptions of polio.",
+    "references": [
+      { "id": "r1-cdc-museum-polio-history", "label": "CDC history (R1)" },
+      { "id": "r2-global-polio-eradication-initiative-history", "label": "GPEI chronology (R2)" }
+    ]
+  },
+  {
+    "id": "heine",
+    "year": "1840",
+    "title": "Heine studies the disease",
+    "place": "Germany (representative marker: Stuttgart)",
+    "lat": 48.7758,
+    "lon": 9.1829,
+    "summary": "Jakob Heine described and systematically studied the condition that became known as infantile paralysis, helping establish it as a distinct disease.",
+    "references": [
+      { "id": "r1-cdc-museum-polio-history", "label": "CDC history (R1)" },
+      { "id": "r2-global-polio-eradication-initiative-history", "label": "GPEI chronology (R2)" }
+    ]
+  },
+  {
+    "id": "virus",
+    "year": "1908–1909",
+    "title": "Evidence points to a virus",
+    "place": "Vienna, Austria",
+    "lat": 48.2082,
+    "lon": 16.3738,
+    "summary": "Karl Landsteiner and Erwin Popper's transmission experiments supported the conclusion that poliomyelitis was caused by an infectious agent, later identified as a virus.",
+    "references": [
+      { "id": "r2-global-polio-eradication-initiative-history", "label": "GPEI chronology (R2)" },
+      { "id": "r5-early-transmission-experiments", "label": "Landsteiner & Popper (R5)" }
+    ]
+  },
+  {
+    "id": "epidemic",
+    "year": "1916",
+    "title": "A major U.S. epidemic",
+    "place": "New York City, United States",
+    "lat": 40.7128,
+    "lon": -74.006,
+    "summary": "A severe epidemic in the northeastern United States brought polio into public focus and intensified research into transmission and prevention.",
+    "references": [
+      { "id": "r1-cdc-museum-polio-history", "label": "CDC history (R1)" },
+      { "id": "r2-global-polio-eradication-initiative-history", "label": "GPEI chronology (R2)" }
+    ]
+  },
+  {
+    "id": "tissue-culture",
+    "year": "1949",
+    "title": "Virus grown in tissue culture",
+    "place": "Boston, Massachusetts, United States",
+    "lat": 42.3601,
+    "lon": -71.0589,
+    "summary": "John Enders, Thomas Weller, and Frederick Robbins reported growing poliovirus in non-neural human embryonic tissue cultures, opening a path toward practical vaccine production.",
+    "references": [
+      { "id": "r6-poliovirus-cultivation-in-tissue-culture", "label": "Enders et al. (R6)" },
+      { "id": "r2-global-polio-eradication-initiative-history", "label": "GPEI chronology (R2)" }
+    ]
+  },
+  {
+    "id": "salk",
+    "year": "1953–1955",
+    "title": "Inactivated vaccine tested and announced",
+    "place": "United States (representative marker: Ann Arbor, Michigan)",
+    "lat": 42.2808,
+    "lon": -83.743,
+    "summary": "Jonas Salk's inactivated poliovirus vaccine advanced from human studies to the 1954 field trial. In April 1955, the trial evaluation announced that the vaccine was effective against paralytic polio.",
+    "references": [
+      { "id": "r7-salk-vaccine-research", "label": "Salk (R7)" },
+      { "id": "r8-1954-vaccine-field-trial-evaluation", "label": "Francis (R8)" },
+      { "id": "r1-cdc-museum-polio-history", "label": "CDC history (R1)" }
+    ]
+  },
+  {
+    "id": "oral-vaccine",
+    "year": "1961",
+    "title": "Oral polio vaccine enters use",
+    "place": "United States (representative marker: Cincinnati, Ohio)",
+    "lat": 39.1031,
+    "lon": -84.512,
+    "summary": "Albert Sabin's live attenuated oral polio vaccine began to be used, providing another important tool for mass immunization.",
+    "references": [
+      { "id": "r2-global-polio-eradication-initiative-history", "label": "GPEI chronology (R2)" },
+      { "id": "r1-cdc-museum-polio-history", "label": "CDC history (R1)" }
+    ]
+  },
+  {
+    "id": "epi",
+    "year": "1974",
+    "title": "Expanded Programme on Immunization",
+    "place": "Geneva, Switzerland",
+    "lat": 46.2044,
+    "lon": 6.1432,
+    "summary": "The World Health Assembly established the Expanded Programme on Immunization to extend routine vaccination, including polio vaccination, to children worldwide.",
+    "references": [
+      { "id": "r2-global-polio-eradication-initiative-history", "label": "GPEI chronology (R2)" }
+    ]
+  },
+  {
+    "id": "gpei",
+    "year": "1988",
+    "title": "Global eradication initiative launched",
+    "place": "Geneva, Switzerland",
+    "lat": 46.2044,
+    "lon": 6.1432,
+    "summary": "The World Health Assembly resolved to eradicate polio worldwide, launching the Global Polio Eradication Initiative and a coordinated international effort.",
+    "references": [
+      { "id": "r2-global-polio-eradication-initiative-history", "label": "GPEI chronology (R2)" },
+      { "id": "r3-who-poliomyelitis-fact-sheet", "label": "WHO fact sheet (R3)" },
+      { "id": "r9-epidemiology-and-the-eradication-endgame", "label": "Nathanson & Kew (R9)" }
+    ]
+  },
+  {
+    "id": "americas",
+    "year": "1994",
+    "title": "The Americas certified polio-free",
+    "place": "Junín, Peru (site of the region's last wild-polio case)",
+    "lat": -11.1585,
+    "lon": -75.9938,
+    "summary": "The last wild poliovirus case in the Americas had been detected in Peru in 1991. The WHO Region of the Americas was certified free of indigenous wild poliovirus in 1994.",
+    "references": [
+      { "id": "r2-global-polio-eradication-initiative-history", "label": "GPEI chronology (R2)" },
+      { "id": "r1-cdc-museum-polio-history", "label": "CDC history (R1)" }
+    ]
+  },
+  {
+    "id": "sear",
+    "year": "2014",
+    "title": "South-East Asia certified polio-free",
+    "place": "New Delhi, India (WHO regional reference)",
+    "lat": 28.6139,
+    "lon": 77.209,
+    "summary": "The WHO South-East Asia Region was certified free of indigenous wild poliovirus, a milestone following sustained vaccination and surveillance.",
+    "references": [
+      { "id": "r2-global-polio-eradication-initiative-history", "label": "GPEI chronology (R2)" },
+      { "id": "r3-who-poliomyelitis-fact-sheet", "label": "WHO fact sheet (R3)" }
+    ]
+  },
+  {
+    "id": "wpv2",
+    "year": "2015",
+    "title": "Wild poliovirus type 2 eradicated",
+    "place": "Global milestone (representative marker: Geneva)",
+    "lat": 46.2044,
+    "lon": 6.1432,
+    "summary": "The Global Commission for the Certification of Poliomyelitis Eradication declared wild poliovirus type 2 eradicated. This was the first of the three wild poliovirus serotypes to be declared eradicated.",
+    "references": [
+      { "id": "r2-global-polio-eradication-initiative-history", "label": "GPEI chronology (R2)" },
+      { "id": "r3-who-poliomyelitis-fact-sheet", "label": "WHO fact sheet (R3)" }
+    ]
+  },
+  {
+    "id": "wpv3",
+    "year": "2019",
+    "title": "Wild poliovirus type 3 eradicated",
+    "place": "Global milestone (representative marker: Geneva)",
+    "lat": 46.2044,
+    "lon": 6.1432,
+    "summary": "Wild poliovirus type 3 was declared eradicated, leaving wild poliovirus type 1 as the only remaining wild serotype.",
+    "references": [
+      { "id": "r2-global-polio-eradication-initiative-history", "label": "GPEI chronology (R2)" },
+      { "id": "r3-who-poliomyelitis-fact-sheet", "label": "WHO fact sheet (R3)" }
+    ]
+  },
+  {
+    "id": "africa",
+    "year": "2020",
+    "title": "African Region certified free of wild polio",
+    "place": "Brazzaville, Republic of the Congo (WHO regional reference)",
+    "lat": -4.2634,
+    "lon": 15.2429,
+    "summary": "The WHO African Region was certified free of indigenous wild poliovirus after years of immunization, surveillance, and community work. Certification did not mean all forms of poliovirus had disappeared.",
+    "references": [
+      { "id": "r2-global-polio-eradication-initiative-history", "label": "GPEI chronology (R2)" },
+      { "id": "r3-who-poliomyelitis-fact-sheet", "label": "WHO fact sheet (R3)" },
+      { "id": "r10-vaccine-derived-polioviruses", "label": "Kew et al. (R10)" }
+    ]
+  },
+  {
+    "id": "malawi",
+    "year": "2022",
+    "title": "Wild poliovirus detected in Malawi",
+    "place": "Lilongwe, Malawi (representative marker)",
+    "lat": -13.9626,
+    "lon": 33.7741,
+    "summary": "Wild poliovirus type 1 was detected in Malawi, showing why surveillance and vaccination remain essential even after regional certification.",
+    "references": [
+      { "id": "r2-global-polio-eradication-initiative-history", "label": "GPEI chronology (R2)" },
+      { "id": "r3-who-poliomyelitis-fact-sheet", "label": "WHO fact sheet (R3)" },
+      { "id": "r4-who-polio-eradication-strategy", "label": "WHO strategy (R4)" }
+    ]
+  },
+  {
+    "id": "gaza",
+    "year": "2024",
+    "title": "Polio response in Gaza",
+    "place": "Gaza Strip",
+    "lat": 31.5,
+    "lon": 34.45,
+    "summary": "After variant poliovirus was detected and a child was paralyzed, vaccination campaigns were organized in Gaza. The event underscored the importance of immunization access and outbreak response.",
+    "references": [
+      { "id": "r2-global-polio-eradication-initiative-history", "label": "GPEI chronology (R2)" },
+      { "id": "r3-who-poliomyelitis-fact-sheet", "label": "WHO fact sheet (R3)" },
+      { "id": "r4-who-polio-eradication-strategy", "label": "WHO strategy (R4)" }
+    ]
+  },
+  {
+    "id": "western-pacific-bulletin",
+    "year": "2026",
+    "title": "How surveillance continues after certification",
+    "place": "WHO Regional Office for the Western Pacific, Manila, Philippines (publication location)",
+    "lat": 14.6,
+    "lon": 120.98,
+    "summary": "WHO’s January bulletin reviewed how the Western Pacific Region monitored acute flaccid paralysis. One chart tracked reports from 2025 still awaiting classification more than 90 days after paralysis began. The bulletin gives a regional picture as of 26 January 2026. The annual global case series in the atlas ends in 2023.",
+    "references": [
+      { "id": "r11-western-pacific-polio-bulletin", "label": "WHO Western Pacific bulletin, issue 1 (PDF)" },
+      { "id": "r11-western-pacific-polio-bulletin", "url": "https://www.who.int/westernpacific/publications/i/item/polio-bulletin-2026", "label": "WHO bulletin archive" }
+    ]
+  }
+]

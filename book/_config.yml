@@ -1,0 +1,11 @@
+title: The Polio Atlas
+author: JupyterLite-Polio-StoryMaps contributors
+only_build_toc_files: true
+execute:
+  execute_notebooks: "off"
+repository:
+  url: https://github.com/jltobias/JupyterLite-Polio-StoryMaps
+  branch: main
+  path_to_book: book
+html:
+  use_repository_button: true

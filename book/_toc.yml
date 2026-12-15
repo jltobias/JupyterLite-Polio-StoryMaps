@@ -1,0 +1,8 @@
+format: jb-book
+root: index
+chapters:
+  - file: notebooks/01-reading-the-curve
+  - file: notebooks/02-mapping-the-record
+  - file: notebooks/03-us-vaccine-era
+  - file: microplanning
+  - file: reading-a-bulletin

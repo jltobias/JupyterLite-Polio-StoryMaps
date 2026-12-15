@@ -1,0 +1,6 @@
+/_site/
+/_build/
+/book/_build/
+.venv/
+.ipynb_checkpoints/
+__pycache__/

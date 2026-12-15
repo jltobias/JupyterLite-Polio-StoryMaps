@@ -1,0 +1,5 @@
+jupyter-book==1.0.4.post1
+jupyterlite-core==0.8.7
+jupyterlite-pyodide-kernel==0.8.7
+matplotlib>=3.9,<4
+ipykernel>=6.29,<7

@@ -1,0 +1,79 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore reported paralytic polio cases on historical maps and follow the milestones of polio vaccination and eradication.">
+  <title>Polio in place and time | A public health atlas</title>
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#atlas">Skip to atlas</a>
+  <header class="site-bar">
+    <a class="brand" href="#atlas"><span class="brand-mark" aria-hidden="true">◎</span> Polio atlas</a>
+    <nav aria-label="StoryMap sections"><a href="#atlas">Case atlas</a><a href="#milestones">Timeline</a><a href="#sources">Sources</a></nav>
+  </header>
+  <main>
+    <div class="atlas-layout" id="atlas">
+      <section class="atlas-intro" aria-labelledby="page-title">
+        <p class="eyebrow">Global surveillance · 1980–2023</p>
+        <h1 id="page-title">Polio in place <em>and time</em></h1>
+        <p class="intro">In 1980, health authorities reported 52,630 cases of paralytic polio worldwide. By 2023, they reported 536. Follow the years between those two counts.</p>
+        <figure class="trend">
+          <figcaption>Worldwide reported cases</figcaption>
+          <p class="trend-number"><strong id="world-total">—</strong> <span id="world-year"></span></p>
+          <svg id="trend-chart" viewBox="0 0 298 85" role="img" aria-label="Worldwide reported cases over time"></svg>
+          <div class="chart-dates"><span>1980</span><span>2023</span></div>
+        </figure>
+        <a class="chapter-link" href="#milestones">Follow the historical timeline <span aria-hidden="true">↓</span></a>
+      </section>
+      <section class="atlas-panel" aria-labelledby="atlas-heading">
+        <header class="atlas-heading"><p class="eyebrow">Country atlas</p><h2 id="atlas-heading">Reported cases of paralytic polio</h2></header>
+        <div class="atlas-bar" role="group" aria-label="Map view">
+          <button type="button" data-view="flat" aria-pressed="true">2D map</button>
+          <button type="button" data-view="columns" aria-pressed="false">3D columns</button>
+          <button type="button" data-view="globe" aria-pressed="false">Globe</button>
+        </div>
+        <div class="plot-wrap">
+          <svg id="case-map" viewBox="0 0 800 386" role="img" aria-label="Country map of reported paralytic polio cases. The country table below gives the values."><defs>
+            <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#e5e4df"/><path d="M-1 1l2-2M0 5l5-5M4 6l2-2" stroke="#b5b4a8" stroke-width="1.1"/></pattern>
+            <linearGradient id="ocean" x2="0.8" y2="1"><stop stop-color="#e6f1ed"/><stop offset="1" stop-color="#bfdad8"/></linearGradient>
+          </defs><g id="map-ground"></g><g id="map-columns"></g></svg>
+          <div class="map-inspect" id="map-inspect" aria-live="polite">Select a country on the map or open the country table.</div>
+        </div>
+        <div class="view-controls" id="rotation-controls" hidden><label for="longitude">Rotate globe</label><input type="range" min="-180" max="180" value="15" id="longitude"><output for="longitude" id="longitude-label">15° E</output></div>
+        <div class="view-controls" id="tilt-controls" hidden><label for="tilt">Map tilt</label><input type="range" min="30" max="65" value="45" id="tilt"><output for="tilt" id="tilt-label">45°</output></div>
+        <p class="view-note" id="column-note" hidden>Column height follows the square root of the case count. The scale stays fixed across years.</p>
+        <ul class="legend" aria-label="Reported case counts" id="case-legend"></ul>
+        <div class="year-controls"><label for="case-year">Year <output for="case-year" id="year-label">1988</output></label><input id="case-year" type="range" min="1980" max="2023" value="1988"></div>
+        <p class="atlas-note">Annual totals include wild and circulating vaccine-derived polio. Hatching marks an unavailable value. From 2001, missing components may count as zero in a published total. <a href="https://ourworldindata.org/grapher/the-number-of-reported-paralytic-polio-cases">WHO via Our World in Data</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Teaching adaptation under CC BY-NC-SA 4.0</a> · <a href="#sources">Map credits</a>.</p>
+        <p id="atlas-status" role="status">Loading the case series…</p>
+      </section>
+    </div>
+    <details class="data-disclosure" id="country-table"><summary>Country table and data download</summary>
+      <p>The table lists the 200 countries, territories and historical entities in the case series. It includes places too small for the map and historical entities without a matching modern boundary. “Unavailable” means the series has no observation for that place and year.</p>
+      <p><a href="../data/polio_cases.csv" download>Download the full case series (CSV)</a></p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable country table"><table><caption id="table-caption">Reported cases by country or territory</caption><thead><tr><th scope="col">Country or territory</th><th scope="col">Reported cases</th></tr></thead><tbody id="country-rows"></tbody></table></div>
+    </details>
+    <section id="milestones" class="history-intro"><p class="eyebrow">Historical timeline · 1789–2026</p><h2>The milestones behind the maps</h2><p>The clinical record starts long before global surveillance. Follow the timeline from an early description in London through vaccine trials, regional certification and the January 2026 Western Pacific surveillance bulletin. Pins mark places associated with each story.</p></section>
+    <section class="story-layout" aria-label="Historical timeline and milestone map">
+      <div class="timeline-panel"><div id="timeline" class="timeline"><p class="loading">Loading sourced milestones…</p></div></div>
+      <aside class="map-panel" aria-label="Map of milestone locations">
+        <div class="map-heading"><h2>Milestone locations</h2></div>
+        <div id="map" aria-label="Map of approximate milestone locations"></div>
+        <p class="map-credit">Boundaries by <a href="https://www.naturalearthdata.com/">Natural Earth</a>. Optional street map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p>
+        <div id="selected-stop" class="selected-stop" aria-live="polite"></div>
+      </aside>
+    </section>
+    <section class="sources" id="sources"><p class="eyebrow">Sources and attribution</p><h2>Reading the atlas</h2>
+      <p>National surveillance authorities supplied the underlying counts. Our World in Data (OWID) processed the World Health Organization’s 2019 historical dataset and 2024 surveillance data, including GPEI’s circulating vaccine-derived case counts. This atlas maps the country extract and charts the published world series. Detection, reporting and population size affect comparisons. <a href="https://ourworldindata.org/grapher/the-number-of-reported-paralytic-polio-cases">Data and original sources</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/igo/">WHO originals under CC BY-NC-SA 3.0 IGO</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Teaching adaptation under CC BY-NC-SA 4.0</a>.</p>
+      <p>Country outlines use Natural Earth’s public-domain 1:110m Admin 0 Countries, version 5.1.2. We retained country names, codes and label positions, and rounded the coordinates. Modern boundaries apply to every year. <a href="https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_110m_admin_0_countries.geojson">Original boundaries</a> · <a href="https://www.naturalearthdata.com/about/terms-of-use/">Terms of use</a>.</p>
+      <p>Each timeline stop links to its historical sources. <a href="../REFERENCES.md">Historical bibliography</a> · <a href="../data/README.md">Dataset provenance</a>.</p>
+    </section>
+  </main>
+  <footer class="site-footer"><a href="https://github.com/jltobias/JupyterLite-Polio-StoryMaps">Project repository</a><a href="../book/">Read the Jupyter Book</a><a href="../lite/lab/index.html">Open JupyterLite Lab</a><a href="#atlas">Back to the atlas ↑</a></footer>
+  <script src="vendor/d3-array.min.js"></script><script src="vendor/d3-geo.min.js"></script><script src="vendor/d3-dsv.min.js"></script>
+  <script src="atlas.js"></script><script src="vendor/leaflet/leaflet.js"></script><script src="app.js"></script>
+</body>
+</html>
