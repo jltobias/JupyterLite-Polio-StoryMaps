@@ -1,6 +1,6 @@
 # The Polio Atlas
 
-A dot for 1955 sits next to a dot for 1960 in a U.S. statistical yearbook. What happened in the four years between them? A second federal report lets us open two of those years, 1956 and 1957, and compare the records state by state. The three notebooks follow those two publications from the printed page to a chart and a map. [National yearbook, table 65](https://www.cdc.gov/nchs/data/hus/hus78.pdf#page=256) · [State surveillance report](https://stacks.cdc.gov/view/cdc/73206)
+A dot for 1955 sits next to a dot for 1960 in a U.S. statistical yearbook. What happened in the four years between them? A second federal report lets us open two of those years, 1956 and 1957, and compare the records state by state. The three notebooks follow those two publications from the printed page to a chart and a map. [National yearbook, table 65](https://stacks.cdc.gov/view/cdc/52070/cdc_52070_DS1.pdf#page=260) · [State surveillance report](https://stacks.cdc.gov/view/cdc/73206)
 
 1. [Reading the curve](notebooks/01-reading-the-curve.ipynb) follows the national notifications year by year from 1960 through 1976. Zoom in on the final years and compare how a change looks in cases and in percent.
 2. [Mapping the record](notebooks/02-mapping-the-record.ipynb) places two years of state reports side by side. Follow one state across the maps and inspect how its reported cases were classified.

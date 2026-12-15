@@ -108,7 +108,7 @@ The tour’s default shaded-relief layer uses Natural Earth’s public-domain *1
 
 The case atlas uses Natural Earth’s public-domain 1:50m Admin 1 States and Provinces, version 5.1.2. It joins modern U.S. state outlines and the District of Columbia to historical reporting areas using two-letter codes. [State boundaries](https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_50m_admin_1_states_provinces.geojson) · [Natural Earth rights](https://www.naturalearthdata.com/about/terms-of-use/)
 
-Thrupp LD, Forester HE, Brody JA. *Poliomyelitis in the United States, 1957*. Public Health Reports, June 1959, 74(6), 535–545. Table 2, p. 540. The national series comes from NCHS and NCHSR, *Health, United States, 1978*, table 65, p. 249. [CDC Stacks item and rights record](https://stacks.cdc.gov/view/cdc/73206) · [Federal yearbook](https://www.cdc.gov/nchs/data/hus/hus78.pdf#page=256) · [NCHS rights](https://www.cdc.gov/nchs/products/citations.htm)
+Thrupp LD, Forester HE, Brody JA. *Poliomyelitis in the United States, 1957*. Public Health Reports, June 1959, 74(6), 535–545. Table 2, p. 540. The national series comes from NCHS and NCHSR, *Health, United States, 1978*, table 65, p. 249. [CDC Stacks item and rights record](https://stacks.cdc.gov/view/cdc/73206) · [Federal yearbook](https://stacks.cdc.gov/view/cdc/52070/cdc_52070_DS1.pdf#page=260) · [NCHS rights](https://www.cdc.gov/nchs/products/citations.htm)
 
 ## Original artwork and reuse policy
 

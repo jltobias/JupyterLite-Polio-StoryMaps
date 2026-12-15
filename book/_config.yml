@@ -9,3 +9,9 @@ repository:
   path_to_book: book
 html:
   use_repository_button: true
+  extra_footer: >-
+    Original teaching materials are dedicated under CC0 1.0.
+    <a href="https://github.com/jltobias/JupyterLite-Polio-StoryMaps/blob/main/REUSE.md">Reuse guide and source rights</a>
+sphinx:
+  config:
+    html_show_copyright: false
