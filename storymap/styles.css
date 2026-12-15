@@ -36,9 +36,10 @@ button { color: inherit; }
 .brand strong { font-weight: 750; }
 .brand span { padding-left: .85rem; border-left: 1px solid #65797d; color: #e1d4c0; font-weight: 500; }
 .brand:hover { color: white; }
-.site-links { display: flex; align-items: center; gap: .42rem; }
+.site-links { display: flex; flex-wrap: wrap; align-items: center; gap: .42rem; }
 .site-links a { color: #eff4f2; text-decoration: none; font-size: .79rem; font-weight: 600; border: 1px solid #5f777b; border-radius: 3px; padding: .36rem .72rem; white-space: nowrap; }
 .site-links .atlas-shortcut { border-color: #87a9a7; }
+.site-links a[aria-current="page"] { background: #d8a17b; border-color: #e2b797; color: var(--navy); }
 .site-links a:hover, .site-links a:focus-visible { color: white; background: #23464e; }
 .tour-band { min-width: 0; background: var(--night); color: #f7f4ec; padding: .75rem var(--gutter) .72rem; border-bottom: 1px solid #547177; }
 .timeline-heading { display: flex; align-items: baseline; gap: .8rem; }
@@ -114,7 +115,7 @@ h1, h2, h3 { font-family: Georgia, Cambria, serif; font-weight: 500; text-wrap: 
 .no-js { position: fixed; z-index: 1200; inset: auto 0 0; margin: 0; padding: 1rem; background: var(--card); }
 .case-section, .sources, .site-footer { max-width: 1460px; margin-inline: auto; padding-inline: clamp(1.25rem, 5vw, 5.5rem); }
 .case-section { padding-top: 1.2rem; }
-.section-nav { display: flex; justify-content: space-between; border-bottom: 1px solid var(--line); padding-bottom: .8rem; font-size: .82rem; font-weight: 650; }
+.section-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1rem; border-bottom: 1px solid var(--line); padding-bottom: .8rem; font-size: .82rem; font-weight: 650; }
 .atlas-layout { display: grid; grid-template-columns: minmax(15rem, .75fr) minmax(27rem, 1.65fr); gap: clamp(1.5rem, 4vw, 5rem); align-items: center; padding: clamp(1.8rem, 4vw, 4.25rem) 0 1.6rem; }
 .eyebrow { margin: 0 0 .55rem; }
 #page-title { margin: 0; max-width: 10ch; font-size: clamp(3rem, 5.3vw, 5.75rem); line-height: .98; letter-spacing: -.055em; }
@@ -210,6 +211,7 @@ td, thead th:last-child { text-align: right; font-variant-numeric: tabular-nums;
 }
 @media (max-width: 490px) {
   .site-links { width: 100%; }
+  .site-links a { padding-inline: .35rem; font-size: .72rem; }
   .atlas-intro { display: block; }
   .atlas-intro .trend { max-width: 19rem; margin-top: .65rem; }
   .story-place { padding: .45rem 0; }

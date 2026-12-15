@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a2530">
+  <meta name="description" content="Read historical polio case counts by year, country and reporting series, with original sources and data downloads.">
+  <title>Historical data tables | Polio in place and time</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="tables.css">
+  <script defer src="vendor/d3-dsv.min.js"></script>
+  <script defer src="tables.js"></script>
+</head>
+<body>
+  <a class="skip" href="#records">Skip to the data table</a>
+  <header class="masthead">
+    <a class="brand" href="./#milestones"><strong>Polio 1789–2026</strong><span>In place and time</span></a>
+    <nav class="site-links" aria-label="Project navigation">
+      <a href="./#atlas">Case atlas</a><a href="tables.html" aria-current="page">Historical data tables</a>
+      <a href="../book/">Book</a><a href="../lite/lab/index.html">Lab</a><a href="./#sources">Sources</a>
+    </nav>
+  </header>
+  <main class="history-page">
+    <header class="history-intro">
+      <h1>Historical data tables</h1>
+      <p>Annual polio counts from U.S. and global surveillance, 1940–2023.</p>
+    </header>
+    <div class="history-layout">
+      <aside class="series-sidebar">
+        <h2 class="kicker" id="series-list-heading">Data series</h2>
+        <nav id="series-nav" aria-labelledby="series-list-heading">
+          <a href="tables.html?series=paralytic" data-series="paralytic" aria-current="true">
+            <strong>Reported paralytic polio</strong><span>WHO via OWID · 1980–2023</span>
+          </a>
+          <a href="tables.html?series=us-notifications" data-series="us-notifications">
+            <strong>U.S. polio notifications</strong><span>CDC / NCHS · 1940–1976</span>
+          </a>
+          <a href="tables.html?series=us-reported" data-series="us-reported">
+            <strong>U.S. reported poliomyelitis</strong><span>WHO GHO · 1980–2018</span>
+          </a>
+          <a href="tables.html?series=wild-global" data-series="wild-global">
+            <strong>Global wild poliovirus type 1</strong><span>WHO GHO · 2016–2023</span>
+          </a>
+        </nav>
+      </aside>
+      <section id="records" class="record-panel" tabindex="-1" aria-labelledby="series-title">
+        <header class="record-heading">
+          <p class="kicker" id="series-period">1980–2023</p>
+          <h2 id="series-title">Reported paralytic polio</h2>
+          <p id="series-definition"></p>
+        </header>
+        <div class="record-toolbar">
+          <label id="entity-control" hidden>Reporting area
+            <select id="entity-select"></select>
+          </label>
+          <a id="series-download" href="../data/polio_cases.csv" download>Download full CSV</a>
+        </div>
+        <p id="table-status" role="status" aria-live="polite">Loading records…</p>
+        <button type="button" id="table-retry" hidden>Retry loading this series</button>
+        <div id="table-region" class="record-scroll" role="region" tabindex="0" aria-labelledby="history-caption" hidden>
+          <table>
+            <caption id="history-caption">Annual case counts</caption>
+            <thead><tr><th scope="col">Year</th><th id="value-heading" scope="col">Cases</th></tr></thead>
+            <tbody id="history-rows"></tbody>
+          </table>
+        </div>
+        <div class="record-footnotes">
+          <p class="scale-note">Bar lengths are relative to the largest count in the selected table.</p>
+          <p id="series-note"></p>
+          <div class="record-sources">
+            <a id="series-source" href="https://ourworldindata.org/grapher/the-number-of-reported-paralytic-polio-cases">Source record</a>
+            <a id="series-terms" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Reuse terms</a>
+            <a href="https://github.com/jltobias/JupyterLite-Polio-StoryMaps/blob/main/data/README.md">Data guide</a>
+          </div>
+        </div>
+      </section>
+    </div>
+    <noscript>
+      <p>Enable JavaScript to switch tables, or download the source files directly.</p>
+      <ul>
+        <li><a href="../data/polio_cases.csv">Reported paralytic polio (CSV)</a></li>
+        <li><a href="../data/us_polio_cases.csv">U.S. polio notifications (CSV)</a></li>
+        <li><a href="../data/who_gho_usa.json">U.S. reported poliomyelitis (JSON)</a></li>
+        <li><a href="../data/who_gho_global_wild_polio.json">Global wild poliovirus type 1 (JSON)</a></li>
+      </ul>
+    </noscript>
+  </main>
+  <footer class="site-footer">
+    <a href="./#milestones">← Back to the map tour</a>
+    <a href="https://github.com/jltobias/JupyterLite-Polio-StoryMaps">Project repository</a>
+  </footer>
+</body>
+</html>

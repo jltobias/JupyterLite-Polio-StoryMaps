@@ -1,0 +1,61 @@
+.history-page {
+  max-width: 76rem;
+  margin-inline: auto;
+  padding: clamp(1.55rem, 3.8vw, 3.5rem) var(--gutter);
+}
+.history-intro { margin-bottom: clamp(1.4rem, 3vw, 2.5rem); }
+.history-intro h1 { margin: 0; font-size: clamp(2.4rem, 5vw, 4.7rem); letter-spacing: -.045em; line-height: 1.04; }
+.history-intro p { margin: .7rem 0 0; color: var(--muted); max-width: 67ch; }
+.history-layout { display: grid; grid-template-columns: minmax(13rem, 1fr) minmax(0, 2.7fr); align-items: start; gap: clamp(1.2rem, 3.2vw, 3.25rem); }
+.series-sidebar h2 { margin: 0 0 .65rem; font-family: inherit; }
+#series-nav { display: grid; border-top: 1px solid var(--line); }
+#series-nav a { display: block; border-bottom: 1px solid var(--line); border-left: 3px solid transparent; padding: .85rem .8rem; color: var(--ink); text-decoration: none; }
+#series-nav a:hover { background: #e9eee8; }
+#series-nav a[aria-current] { background: var(--navy); border-left-color: var(--copper); color: white; }
+#series-nav strong, #series-nav span { display: block; }
+#series-nav strong { line-height: 1.35; font-size: .94rem; }
+#series-nav span { margin-top: .2rem; color: var(--muted); font-size: .78rem; }
+#series-nav [aria-current] span { color: #cbdada; }
+.record-panel { background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--teal); border-radius: 3px; padding: clamp(1rem, 2.4vw, 2rem); }
+.record-heading .kicker { margin: 0 0 .25rem; }
+.record-heading h2 { font-size: clamp(1.7rem, 3.3vw, 2.65rem); letter-spacing: -.035em; line-height: 1.08; margin: .2rem 0 .65rem; }
+#series-definition, #series-note { color: var(--muted); max-width: 72ch; margin: 0; font-size: .91rem; }
+.record-toolbar { margin: 1.1rem 0 .8rem; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: .6rem 1rem; }
+#entity-control { display: grid; gap: .3rem; max-width: 100%; font-size: .78rem; font-weight: 700; }
+#entity-select { width: 17rem; max-width: 100%; min-height: 2.35rem; padding: .34rem .5rem; background: white; color: var(--ink); font-family: inherit; font-weight: 500; font-size: .92rem; border: 1px solid #8da6a3; border-radius: 3px; }
+#series-download, #table-retry { border: 1px solid #96aaa6; border-radius: 3px; padding: .47rem .72rem; font-size: .8rem; font-weight: 650; }
+#series-download { color: var(--teal); text-decoration: none; }
+#series-download:hover, #table-retry:hover { background: #e7efea; }
+#table-retry { margin-bottom: .8rem; background: white; }
+#table-status { margin: .7rem 0 .35rem; font-size: .79rem; color: var(--muted); }
+.record-scroll { max-height: clamp(17rem, 48vh, 32rem); overflow: auto; border: 1px solid #c8d5ce; border-radius: 2px; }
+.record-scroll table { width: 100%; border-spacing: 0; border-collapse: separate; }
+.record-scroll caption { font-weight: 650; text-align: left; font-size: .88rem; padding: .52rem .8rem; background: #e6eee8; }
+.record-scroll th, .record-scroll td { padding: .4rem .8rem; line-height: 1.4; }
+.record-scroll thead { z-index: 1; background: var(--navy); }
+.record-scroll thead th { padding-block: .48rem; font-size: .8rem; }
+.record-scroll tbody th { width: 25%; font-variant-numeric: tabular-nums; }
+.record-scroll tbody tr:nth-child(even) { background: #f5f6ef; }
+.record-scroll tbody tr:last-child > * { border-bottom: 0; }
+.record-scroll td { position: relative; font-variant-numeric: tabular-nums; }
+.count-bar { position: absolute; inset: 50% 7rem auto .8rem; height: .4rem; transform: translateY(-50%); }
+.count-bar::before { content: ""; display: block; width: var(--share); height: 100%; background: #90b6af; border-radius: 0 2px 2px 0; }
+.count-value { position: relative; }
+.record-footnotes { padding-top: .9rem; }
+#series-note { font-size: .82rem; }
+.scale-note { font-size: .76rem; color: var(--muted); margin: 0 0 .5rem; }
+.record-sources { margin-top: .55rem; display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; font-size: .8rem; }
+@media (max-width: 720px) {
+  .history-layout { grid-template-columns: 1fr; gap: 1rem; }
+  #series-nav { grid-template-columns: 1fr 1fr; }
+  #series-nav a { padding: .55rem .65rem; }
+  #series-nav strong { font-size: .83rem; }
+  #series-nav span { font-size: .71rem; }
+  .record-scroll td, .record-scroll th { padding-inline: .55rem; }
+  .count-bar { right: 5.7rem; }
+}
+@media (max-width: 490px) {
+  #entity-control { flex: 1 1 8rem; min-width: 0; }
+  #entity-select { width: 100%; }
+  .record-toolbar { gap: .5rem; }
+}

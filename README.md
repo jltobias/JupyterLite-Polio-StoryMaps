@@ -2,7 +2,7 @@
 
 ![Illustration of hands unfolding a world map beside a vaccine carrier and field notebook.](assets/polio-atlas-cover.jpg)
 
-**[Start the historical map tour](https://jltobias.github.io/JupyterLite-Polio-StoryMaps/storymap/) · [Explore the 2D case atlas](https://jltobias.github.io/JupyterLite-Polio-StoryMaps/storymap/#atlas) · [Open the 3D map](https://jltobias.github.io/JupyterLite-Polio-StoryMaps/storymap/?year=1988&view=columns#atlas) · [Turn the globe](https://jltobias.github.io/JupyterLite-Polio-StoryMaps/storymap/?year=1988&view=globe#atlas)**
+**[Start the historical map tour](https://jltobias.github.io/JupyterLite-Polio-StoryMaps/storymap/) · [Historical data tables](https://jltobias.github.io/JupyterLite-Polio-StoryMaps/storymap/tables.html) · [Explore the 2D case atlas](https://jltobias.github.io/JupyterLite-Polio-StoryMaps/storymap/#atlas) · [Open the 3D map](https://jltobias.github.io/JupyterLite-Polio-StoryMaps/storymap/?year=1988&view=columns#atlas) · [Turn the globe](https://jltobias.github.io/JupyterLite-Polio-StoryMaps/storymap/?year=1988&view=globe#atlas)**
 
 Start in **London, 1789**, with the title page of Michael Underwood’s treatise. Choose a date, a map pin, or **Next** to follow 17 stops through vaccine trials, regional certification, and the January 2026 Western Pacific bulletin. Each stop has a shareable link. [Jump to the 1916 New York epidemic](https://jltobias.github.io/JupyterLite-Polio-StoryMaps/storymap/#stop-epidemic) · [Visit the Salk vaccine trial](https://jltobias.github.io/JupyterLite-Polio-StoryMaps/storymap/#stop-salk)
 
