@@ -1,6 +1,6 @@
 # References and attributions
 
-This bibliography supports the StoryMap’s historical milestones. Each stop links to the material behind its account. The five archival images have separate item records, dates, creator credits and reuse terms. [Archive image credits](assets/tour/README.md)
+This bibliography supports the StoryMap’s historical milestones. Each stop links to the material behind its account. The four bundled archival images have separate item records, dates, creator credits and reuse terms. [Archive image credits](assets/tour/README.md)
 
 ### Search and selection notes
 
@@ -104,11 +104,11 @@ The atlas uses D3 Array, D3 DSV and D3 Geo. The vendored distributions include t
 
 The tour’s default shaded-relief layer uses Natural Earth’s public-domain *1:50m Gray Earth with Shaded Relief, Hypsography, and Flat Water*. The project reprojected the raster to Web Mercator and tinted it for the historical locator map. Its land-boundary overlay uses 1:50m Admin 0 Boundary Lines – Land from the v5.1.2 distribution. [Land borders](https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_50m_admin_0_boundary_lines_land.geojson) · [Natural Earth raster](https://www.naturalearthdata.com/downloads/50m-raster-data/50m-gray-earth/) · [Public-domain terms](https://www.naturalearthdata.com/about/terms-of-use/)
 
-### OpenStreetMap
+### State boundaries and case data
 
-OpenStreetMap contributors. Map data and tiles. https://www.openstreetmap.org/copyright
+The case atlas uses Natural Earth’s public-domain 1:50m Admin 1 States and Provinces, version 5.1.2. It joins modern U.S. state outlines and the District of Columbia to historical reporting areas using two-letter codes. [State boundaries](https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_50m_admin_1_states_provinces.geojson) · [Natural Earth rights](https://www.naturalearthdata.com/about/terms-of-use/)
 
-Map data is available under the Open Database License (ODbL). The interactive map includes the required visible attribution. Tile service use is subject to the [OpenStreetMap Tile Usage Policy](https://operations.osmfoundation.org/policies/tiles/).
+Thrupp LD, Forester HE, Brody JA. *Poliomyelitis in the United States, 1957*. Public Health Reports, June 1959, 74(6), 535–545. Table 2, p. 540. The national series comes from NCHS and NCHSR, *Health, United States, 1978*, table 65, p. 249. [CDC Stacks item and rights record](https://stacks.cdc.gov/view/cdc/73206) · [Federal yearbook](https://www.cdc.gov/nchs/data/hus/hus78.pdf#page=256) · [NCHS rights](https://www.cdc.gov/nchs/products/citations.htm)
 
 ## Original artwork and reuse policy
 
@@ -123,4 +123,4 @@ Create a wide landscape editorial illustration for the cover of a public health 
 
 </details>
 
-See the source and attribution section of the repository README and the data guide for the surveillance series and population estimates. The README also cites the microplanning guides used in the book. [Repository README](https://github.com/jltobias/JupyterLite-Polio-StoryMaps#data-sources-and-attribution) · [Data guide](data/README.md)
+The contributors dedicate their rights in the original writing and artwork under CC0. The reuse guide identifies the rights for every bundled teaching asset. Further reading includes international surveillance sources, population estimates and microplanning guides linked at their publishers. [Reuse guide](REUSE.md) · [Repository README](https://github.com/jltobias/JupyterLite-Polio-StoryMaps#data-sources-and-attribution) · [Data guide](data/README.md)

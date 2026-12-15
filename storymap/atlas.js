@@ -1,4 +1,4 @@
-﻿/* Case counts and geometry are joined by country code; source zeros remain zeros. */
+/* Public Health Reports, Table 2. Postal codes join historical cases to modern state outlines. */
 (() => {
   'use strict';
   const element = (id) => document.getElementById(id);
@@ -10,9 +10,10 @@
   const mapCanvas = element('case-map');
   const fmt = new Intl.NumberFormat('en');
   const byYear = new Map();
-  const world = [];
+  const totals = new Map();
   const names = new Map();
   let features;
+  let countries;
   let view = 'flat';
   let selected = null;
   let peak = 0;
@@ -21,9 +22,9 @@
     {max: 0, label: '0 in series', color: '#faf4df'},
     {max: 9, label: '1–9', color: '#c1d9cf'},
     {max: 99, label: '10–99', color: '#83b8ad'},
-    {max: 999, label: '100–999', color: '#438d89'},
-    {max: 9999, label: '1,000–9,999', color: '#155e66'},
-    {max: Infinity, label: '10,000+', color: '#0a303f'}
+    {max: 499, label: '100–499', color: '#438d89'},
+    {max: 999, label: '500–999', color: '#155e66'},
+    {max: Infinity, label: '1,000+', color: '#0a303f'}
   ];
   function svgNode(tag, attributes, parent) {
     const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
@@ -32,7 +33,7 @@
     return node;
   }
   function drawLegend() {
-    for (const bin of [...bins, {label: 'Unavailable'}]) {
+    for (const bin of [...bins, {label: 'Outside table coverage'}]) {
       const item = document.createElement('li');
       const chip = document.createElement('i');
       if (bin.color) chip.style.backgroundColor = bin.color;
@@ -42,11 +43,11 @@
     }
   }
   function readout(feature) {
-    const count = byYear.get(+yearInput.value).get(feature.properties.iso3);
-    let value = 'value unavailable';
+    const count = byYear.get(+yearInput.value).get(feature.properties.postal);
+    let value = 'territory reported separately in the original';
     if (count === 0) value = '0 in the published series';
     if (count > 0) value = `${fmt.format(count)} reported ${count === 1 ? 'case' : 'cases'}`;
-    return `${names.get(feature.properties.iso3) || feature.properties.name} · ${yearInput.value} · ${value}`;
+    return `${names.get(feature.properties.postal) || feature.properties.name} · ${yearInput.value} · ${value}`;
   }
   function inspect(feature, shape) {
     ground.querySelector('.is-selected')?.classList.remove('is-selected');
@@ -63,19 +64,22 @@
     const yScale = relief ? Math.cos(angle) : 1;
     const yOffset = relief ? 225 - 196 * yScale : 0;
     const projection = globe
-      ? d3.geoOrthographic().rotate([-longitudeInput.value, -12]).scale(173).translate([400, 193])
-      : d3.geoEqualEarth().fitExtent([[10, 10], [790, 376]], sphere);
+      ? d3.geoOrthographic().rotate([-longitudeInput.value, -38]).scale(182).translate([400, 193])
+      : d3.geoAlbersUsa().fitExtent([[22, 12], [778, 370]], {type: 'FeatureCollection', features});
     const path = d3.geoPath(projection);
     ground.replaceChildren();
     columns.replaceChildren();
     ground.setAttribute('transform', `translate(0 ${yOffset}) scale(1 ${yScale})`);
-    svgNode('path', {d: path(sphere), fill: 'url(#ocean)', stroke: '#8ea8a7'}, ground);
-    svgNode('path', {d: path(d3.geoGraticule().step([30, 30])()), fill: 'none', stroke: '#9db5b2', 'stroke-width': 0.7}, ground);
+    if (globe) {
+      svgNode('path', {d: path(sphere), fill: 'url(#ocean)', stroke: '#8ea8a7'}, ground);
+      svgNode('path', {d: path(d3.geoGraticule().step([30, 30])()), fill: 'none', stroke: '#9db5b2', 'stroke-width': 0.7}, ground);
+      svgNode('path', {d: path(countries), fill: '#e0ddcf', stroke: '#a6aaa1', 'stroke-width': 0.4}, ground);
+    }
     const stems = [];
     for (const feature of features) {
       const outline = path(feature);
       if (!outline) continue;
-      const count = counts.get(feature.properties.iso3);
+      const count = counts.get(feature.properties.postal);
       const color = count === undefined ? 'url(#hatch)' : bins.find(bin => count <= bin.max).color;
       const shape = svgNode('path', {d: outline, fill: color, class: 'country-shape'}, ground);
       if (feature === selected) shape.classList.add('is-selected');
@@ -98,28 +102,24 @@
       svgNode('title', {}, group).textContent = readout(stem.feature);
       group.addEventListener('click', () => inspect(stem.feature, stem.shape));
     }
-    mapCanvas.setAttribute('aria-label', `${year} reported paralytic polio cases by country, ${{flat: 'Equal Earth projection', columns: 'oblique column map', globe: 'orthographic globe'}[view]}. Values are available in the country table.`);
+    mapCanvas.setAttribute('aria-label', `${year} reported polio cases by U.S. reporting area, ${{flat: 'Albers USA projection', columns: 'oblique column map', globe: 'orthographic globe'}[view]}. Values are available in the state table.`);
     if (selected) element('map-inspect').textContent = readout(selected);
   }
   function drawTrend() {
     const chart = element('trend-chart');
     chart.replaceChildren();
     const year = +yearInput.value;
-    const [start, end] = [world[0].year, world.at(-1).year];
-    const high = Math.max(...world.map(row => row.cases));
-    const xy = (row) => [4 + (row.year - start) * 290 / (end - start), 78 - 69 * row.cases / high];
-    const line = world.map(row => xy(row).join(',')).join(' L');
-    const current = world.find(row => row.year === year);
-    svgNode('path', {d: `M${line} L294,80 L4,80 Z`, fill: '#d7e5de'}, chart);
-    svgNode('path', {d: `M${line}`, fill: 'none', stroke: '#176d72', 'stroke-width': 2.4}, chart);
-    if (current) {
-      const [x, y] = xy(current);
-      svgNode('line', {x1: x, x2: x, y1: y, y2: 80, stroke: '#924c2b', 'stroke-dasharray': '2 3'}, chart);
-      svgNode('circle', {cx: x, cy: y, r: 4.5, fill: '#924c2b', stroke: '#f7f3eb', 'stroke-width': 2}, chart);
-    }
-    element('world-total').textContent = current ? fmt.format(current.cases) : 'Unavailable';
-    element('world-year').textContent = `in ${year}`;
-    chart.setAttribute('aria-label', `Worldwide reported cases, ${start} to ${end}, linear scale. Selected year ${year}, ${current ? fmt.format(current.cases) : 'unavailable'}.`);
+    const high = Math.max(...totals.values());
+    const ordered = [...totals].sort(([a], [b]) => a - b);
+    ordered.forEach(([date, total], i) => {
+      const y = 12 + i * 28;
+      svgNode('text', {x: 0, y: y + 10, fill: '#405a59', 'font-size': 13}, chart).textContent = date;
+      svgNode('rect', {x: 42, y, width: 177 * total / high, height: 12, fill: date === year ? '#9a4f31' : '#478883'}, chart);
+      svgNode('text', {x: 228, y: y + 10, fill: '#183b40', 'font-size': 13}, chart).textContent = fmt.format(total);
+    });
+    element('area-total').textContent = fmt.format(totals.get(year));
+    element('area-year').textContent = `in ${year}`;
+    chart.setAttribute('aria-label', ordered.map(([date, count]) => `${date}: ${fmt.format(count)} reported cases`).join('. '));
   }
   function drawTable() {
     const counts = byYear.get(+yearInput.value);
@@ -134,8 +134,8 @@
       tr.append(th, cell);
       rows.append(tr);
     }
-    element('country-rows').replaceChildren(rows);
-    element('table-caption').textContent = `Reported cases by country or territory, ${yearInput.value}`;
+    element('state-rows').replaceChildren(rows);
+    element('table-caption').textContent = `Reported cases by state or district, ${yearInput.value}`;
   }
   function updateYear() {
     element('year-label').value = yearInput.value;
@@ -152,31 +152,25 @@
     drawMap();
   }
   async function loadCaseData() {
-    const dataResponse = await fetch('../data/polio_cases.csv');
+    const dataResponse = await fetch('../data/us_state_polio_cases.csv');
     if (!dataResponse.ok) throw new Error('The case series is unavailable.');
     const records = d3.csvParse(await dataResponse.text());
     for (const record of records) {
       if (!record.cases.trim()) continue;
       const year = Number(record.year);
       const cases = Number(record.cases);
-      if (record.iso3 === 'OWID_WRL') {
-        world.push({year, cases});
-      } else {
-        if (!byYear.has(year)) byYear.set(year, new Map());
-        byYear.get(year).set(record.iso3, cases);
-        names.set(record.iso3, record.country);
-        peak = Math.max(peak, cases);
-      }
+      if (!byYear.has(year)) byYear.set(year, new Map());
+      byYear.get(year).set(record.state_code, cases);
+      names.set(record.state_code, record.state);
+      totals.set(year, (totals.get(year) || 0) + cases);
+      peak = Math.max(peak, cases);
     }
-    world.sort((a, b) => a.year - b.year);
-    return world;
   }
-  // The tour uses the same published World rows, independently of map readiness.
-  window.polioWorldSeries = loadCaseData();
   async function load() {
-    const [mapResponse] = await Promise.all([fetch('countries.geojson'), window.polioWorldSeries]);
-    if (!mapResponse.ok) throw new Error('The map boundaries are unavailable.');
-    features = (await mapResponse.json()).features;
+    const [states, world] = await Promise.all([fetch('us-states.geojson'), fetch('countries.geojson'), loadCaseData()]);
+    if (!states.ok || !world.ok) throw new Error('The map boundaries are unavailable.');
+    features = (await states.json()).features;
+    countries = await world.json();
     yearInput.min = Math.min(...byYear.keys());
     yearInput.max = Math.max(...byYear.keys());
     const params = new URLSearchParams(location.search);

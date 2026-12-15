@@ -31,15 +31,13 @@
     "alt": "A museum photograph of three labeled glass vaccine vials alongside a syringe.",
     "caption": "Vials from Salk's early vaccine tests. The Smithsonian dates the vaccine to 1952, before the national field trial.",
     "credit": "Smithsonian National Museum of American History · Gift of The National Foundation for Infantile Paralysis",
-    "sourceUrl": "https://www.si.edu/object/salk-polio-vaccine-saukett-strain:nmah_874831",
+    "sourceUrl": "https://access.si.edu/object/nmah_874831",
     "license": "CC0",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
   },
   "gpei": {
-    "src": "../assets/tour/geneva-2011.jpg",
-    "alt": "Bill Gates and WHO Director-General Margaret Chan sit alongside other panelists at a meeting table.",
-    "caption": "The eradication effort in later years. Margaret Chan and Bill Gates discuss polio during the 2011 World Health Assembly in Geneva.",
-    "credit": "Eric Bridiers / U.S. Mission Geneva · resized",
+    "externalLabel": "Archival photograph of the 2011 Geneva polio discussion with Margaret Chan and Bill Gates",
+    "credit": "Eric Bridiers / U.S. Mission Geneva",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:WHO_Director_General_Chan_and_Bill_Gates_Lead_Discussion_on_Polio_in_Geneva.jpg",
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"

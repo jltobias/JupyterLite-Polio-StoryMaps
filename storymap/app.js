@@ -28,7 +28,6 @@
   let stops = [];
   let media = {};
   let current = 0;
-  let worldTotals = new Map();
   let map;
   let activeLabel;
   const markerFor = new Map();
@@ -56,7 +55,7 @@
     figure.classList.remove('portrait-media', 'wide-media');
     img.onload = null;
     img.onerror = null;
-    if (!asset) {
+    if (!asset?.src) {
       img.removeAttribute('src');
       img.alt = '';
       imageLink.removeAttribute('href');
@@ -79,13 +78,22 @@
     else if (asset.license) credit.append(` · ${asset.license}`);
   }
 
-  function showWorldTotal(stop) {
-    const count = worldTotals.get(Number(stop.year));
-    const panel = el('stop-count-panel');
-    panel.hidden = count === undefined;
-    if (count === undefined) return;
-    el('stop-count-year').textContent = stop.year;
-    el('stop-world-total').textContent = count.toLocaleString('en');
+  function showEvidence(stop) {
+    const sources = el('stop-sources');
+    sources.replaceChildren();
+    for (const ref of stop.references) {
+      const url = ref.url || references[ref.id.split('-')[0]] || `../REFERENCES.md#${ref.id}`;
+      const item = document.createElement('li');
+      item.append(link(ref.label, url));
+      sources.append(item);
+    }
+    const asset = media[stop.id];
+    if (asset?.externalLabel) {
+      const item = document.createElement('li');
+      item.append(link(asset.externalLabel, asset.sourceUrl), ` · ${asset.credit} · `, link(asset.license, asset.licenseUrl));
+      sources.append(item);
+    }
+    showImage(asset);
   }
 
   function applyStop(index) {
@@ -118,27 +126,14 @@
     el('map-caption-place').textContent = stop.place;
     el('tour-previous').disabled = index === 0;
     el('tour-next').disabled = index === stops.length-1;
-    const sources = el('stop-sources');
-    sources.replaceChildren();
-    for (const ref of stop.references) {
-      const url = ref.url || references[ref.id.split('-')[0]] || `../REFERENCES.md#${ref.id}`;
-      const a = link(ref.label, url);
-      if (sources.matches('ul, ol')) {
-        const item = document.createElement('li');
-        item.append(a);
-        sources.append(item);
-      } else sources.append(a);
-    }
-    const year = Number(stop.year);
     const caseLink = el('stop-case-link');
-    caseLink.hidden = !(year >= 1980 && year <= 2023);
+    caseLink.hidden = stop.id !== 'salk';
     if (caseLink.hidden) caseLink.removeAttribute('href');
     else {
-      caseLink.href = `?year=${year}#atlas`;
-      caseLink.textContent = `Open the ${year} case map`;
+      caseLink.href = '?year=1956#atlas';
+      caseLink.textContent = 'Explore U.S. case reports in 1956';
     }
-    showImage(media[stop.id]);
-    showWorldTotal(stop);
+    showEvidence(stop);
     showSelectedPoint();
     const storyPanel = el('story-title').closest('.story-scroll');
     if (storyPanel) storyPanel.scrollTop = 0;
@@ -168,11 +163,12 @@
   }
 
   async function restoreLocation() {
-    if (['#atlas','#country-table','#sources'].includes(location.hash)) {
+    const section = location.hash === '#country-table' ? '#state-table' : location.hash;
+    if (['#atlas','#state-table','#sources'].includes(section)) {
       if (document.fullscreenElement === shell) await document.exitFullscreen();
       shell.classList.remove('is-expanded');
       updateFullscreen();
-      document.querySelector(location.hash)?.scrollIntoView({block:'start'});
+      document.querySelector(section)?.scrollIntoView({block:'start'});
       return;
     }
     const index = stops.findIndex(stop => location.hash === `#stop-${stop.id}`);
@@ -220,7 +216,7 @@
       }
     }
     map.createPane('tourNames').style.cssText = 'z-index:450; pointer-events:none';
-    map.on('moveend zoomend resize baselayerchange', positionLabels);
+    map.on('moveend zoomend resize', positionLabels);
     positionLabels();
   }
 
@@ -275,10 +271,6 @@
     const outlines = L.layerGroup().addTo(map);
     L.imageOverlay('../assets/tour-basemap.webp', bounds, {pane:'tilePane', interactive:false,
       attribution:'Made with <a href="https://www.naturalearthdata.com/downloads/50m-raster-data/50m-gray-earth/">Natural Earth</a>'}).addTo(outlines);
-    const streets = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom:19, noWrap:true, bounds, attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'
-    });
-    L.control.layers({'Shaded relief': outlines, 'Street map (online)': streets}, {}, {position:'topright'}).addTo(map);
     addPins();
     showSelectedPoint();
     if (window.ResizeObserver) new ResizeObserver(() => map.invalidateSize({pan:false})).observe(el('map'));
@@ -366,13 +358,9 @@
     applyStop(0);
     el('tour-status').textContent = '';
     restoreLocation();
-    window.polioWorldSeries?.then(rows => {
-      worldTotals = new Map(rows.map(row => [row.year, row.cases]));
-      showWorldTotal(stops[current]);
-    }, () => { /* The tour still runs without case evidence. */ });
     loadJSON('tour-media.json').then(result => {
       media = result;
-      showImage(media[stops[current].id]);
+      showEvidence(stops[current]);
     }).catch(() => { /* The narrative remains available without archival images. */ });
     initializeMap().catch(() => {
       el('tour-overview').disabled = true;

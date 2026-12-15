@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore reported paralytic polio cases on historical maps and follow the milestones of polio vaccination and eradication.">
+  <meta name="description" content="Tour the history of polio, map U.S. reports from 1956 and 1957, and explore public-domain surveillance tables.">
   <meta name="theme-color" content="#0a2530">
   <title>Polio in place and time | Map tour and case atlas</title>
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
@@ -45,11 +45,6 @@
               </figure>
               <dl class="story-place"><dt class="kicker">Location</dt><dd id="stop-place"></dd></dl>
               <p class="story-summary" id="stop-summary"></p>
-              <section class="stop-count" id="stop-count-panel" aria-labelledby="stop-count-heading" hidden>
-                <h2 id="stop-count-heading">Worldwide surveillance in <span id="stop-count-year"></span></h2>
-                <strong id="stop-world-total"></strong>
-                <p>Reported paralytic polio cases worldwide that year. <a href="https://ourworldindata.org/grapher/the-number-of-reported-paralytic-polio-cases">WHO via Our World in Data</a></p>
-              </section>
               <a id="stop-case-link" class="case-link" href="#atlas" hidden></a>
               <h2 class="source-label">Sources for this stop</h2>
               <ul class="stop-sources" id="stop-sources"></ul>
@@ -76,54 +71,53 @@
       </div>
     </section>
     <section id="atlas" class="case-section" aria-labelledby="page-title">
-      <nav class="section-nav" aria-label="Atlas navigation"><a href="#milestones">← Map tour</a><a href="tables.html">Historical data tables</a><a href="#country-table">Country table ↓</a></nav>
+      <nav class="section-nav" aria-label="Atlas navigation"><a href="#milestones">← Map tour</a><a href="tables.html">Historical data tables</a><a href="#state-table">State table ↓</a></nav>
     <div class="atlas-layout">
       <section class="atlas-intro" aria-labelledby="page-title">
-        <p class="eyebrow">Global surveillance · 1980–2023</p>
+        <p class="eyebrow">United States · 1956–1957</p>
         <h2 id="page-title">The polio <em>case atlas</em></h2>
-        <p class="intro">In 1980, health authorities reported 52,630 cases of paralytic polio worldwide. By 2023, they reported 536. Follow the years between those two counts.</p>
+        <p class="intro">How did the first years after the Salk vaccine look on a map? In 1956 the 48 states and the District of Columbia reported 15,140 cases. A year later they reported 5,485. Select a year to see where those reports came from.</p>
         <figure class="trend">
-          <figcaption>Worldwide reported cases</figcaption>
-          <p class="trend-number"><strong id="world-total">—</strong> <span id="world-year"></span></p>
-          <svg id="trend-chart" viewBox="0 0 298 85" role="img" aria-label="Worldwide reported cases over time"></svg>
-          <div class="chart-dates"><span>1980</span><span>2023</span></div>
+          <figcaption>Cases across the 49 reporting areas</figcaption>
+          <p class="trend-number"><strong id="area-total">—</strong> <span id="area-year"></span></p>
+          <svg id="trend-chart" viewBox="0 0 298 62" role="img" aria-label="Reported U.S. cases in 1956 and 1957"></svg>
         </figure>
         <a class="chapter-link" href="#milestones">Return to the map tour <span aria-hidden="true">↑</span></a>
       </section>
       <section class="atlas-panel" aria-labelledby="atlas-heading">
-        <header class="atlas-heading"><p class="eyebrow">Country atlas</p><h2 id="atlas-heading">Reported cases of paralytic polio</h2></header>
+        <header class="atlas-heading"><p class="eyebrow">State atlas</p><h2 id="atlas-heading">Reported poliomyelitis cases</h2></header>
         <div class="atlas-bar" role="group" aria-label="Map view">
           <button type="button" data-view="flat" aria-pressed="true">2D map</button>
           <button type="button" data-view="columns" aria-pressed="false">3D columns</button>
           <button type="button" data-view="globe" aria-pressed="false">Globe</button>
         </div>
         <div class="plot-wrap">
-          <svg id="case-map" viewBox="0 0 800 386" role="img" aria-label="Country map of reported paralytic polio cases. The country table below gives the values."><defs>
+          <svg id="case-map" viewBox="0 0 800 386" role="img" aria-label="Map of U.S. poliomyelitis reports. The state table below gives the values."><defs>
             <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#dfe2dd"/><path d="M-1 1l2-2M0 5l5-5M4 6l2-2" stroke="#98a49f" stroke-width="1.1"/></pattern>
             <linearGradient id="ocean" x2="0.8" y2="1"><stop stop-color="#eaf0ed"/><stop offset="1" stop-color="#c3d4d2"/></linearGradient>
           </defs><g id="map-ground"></g><g id="map-columns"></g></svg>
-          <div class="map-inspect" id="map-inspect" aria-live="polite">Select a country on the map or open the country table.</div>
+          <div class="map-inspect" id="map-inspect" aria-live="polite">Select a reporting area on the map or open the state table.</div>
         </div>
-        <div class="view-controls" id="rotation-controls" hidden><label for="longitude">Rotate globe</label><input type="range" min="-180" max="180" value="15" id="longitude"><output for="longitude" id="longitude-label">15° E</output></div>
+        <div class="view-controls" id="rotation-controls" hidden><label for="longitude">Rotate globe</label><input type="range" min="-180" max="180" value="-100" id="longitude"><output for="longitude" id="longitude-label">100° W</output></div>
         <div class="view-controls" id="tilt-controls" hidden><label for="tilt">Map tilt</label><input type="range" min="30" max="65" value="45" id="tilt"><output for="tilt" id="tilt-label">45°</output></div>
         <p class="view-note" id="column-note" hidden>Column height follows the square root of the case count. The scale stays fixed across years.</p>
         <ul class="legend" aria-label="Reported case counts" id="case-legend"></ul>
-        <div class="year-controls"><label for="case-year">Year <output for="case-year" id="year-label">1988</output></label><input id="case-year" type="range" min="1980" max="2023" value="1988"></div>
-        <p class="atlas-note">Annual totals include wild and circulating vaccine-derived polio. Hatching marks an unavailable value. From 2001, missing components may count as zero in a published total. <a href="https://ourworldindata.org/grapher/the-number-of-reported-paralytic-polio-cases">WHO via Our World in Data</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Teaching adaptation under CC BY-NC-SA 4.0</a> · <a href="#sources">Map credits</a>.</p>
+        <div class="year-controls"><label for="case-year">Year <output for="case-year" id="year-label">1956</output></label><input id="case-year" type="range" min="1956" max="1957" value="1956"></div>
+        <p class="atlas-note">Counts include paralytic, nonparalytic and unspecified reports. Hatching identifies Alaska and Hawaii, territories outside these totals. Counts reflect both population size and reporting practices. <a href="https://stacks.cdc.gov/view/cdc/73206">Federal source, table 2</a> · <a href="tables.html?series=us-states">View the breakdown</a>.</p>
         <p id="atlas-status" role="status">Loading the case series…</p>
       </section>
     </div>
-    <details class="data-disclosure" id="country-table"><summary>Country table and data download</summary>
-      <p>The table lists the 200 countries, territories and historical entities in the case series. It includes places too small for the map and historical entities without a matching modern boundary. “Unavailable” means the series has no observation for that place and year.</p>
-      <p><a href="../data/polio_cases.csv" download>Download the full case series (CSV)</a></p>
-      <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable country table"><table><caption id="table-caption">Reported cases by country or territory</caption><thead><tr><th scope="col">Country or territory</th><th scope="col">Reported cases</th></tr></thead><tbody id="country-rows"></tbody></table></div>
+    <details class="data-disclosure" id="state-table"><summary>State table and data download</summary>
+      <p>The table includes the 48 states then in the Union and the District of Columbia. In the original report, Alaska, Hawaii and Puerto Rico appear separately as territories. The download also gives the paralytic, nonparalytic and unspecified counts for each reporting area.</p>
+      <p><a href="../data/us_state_polio_cases.csv" download>Download the full case series (CSV)</a></p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable state table"><table><caption id="table-caption">Reported cases by state or district</caption><thead><tr><th scope="col">Reporting area</th><th scope="col">Reported cases</th></tr></thead><tbody id="state-rows"></tbody></table></div>
     </details>
     </section>
     <section class="sources" id="sources"><p class="eyebrow">Sources and attribution</p><h2>Reading the atlas</h2>
-      <p>National surveillance authorities supplied the underlying counts. Our World in Data (OWID) processed the World Health Organization’s 2019 historical dataset and 2024 surveillance data, including GPEI’s circulating vaccine-derived case counts. This atlas maps the country extract and charts the published world series. Detection, reporting and population size affect comparisons. <a href="https://ourworldindata.org/grapher/the-number-of-reported-paralytic-polio-cases">Data and original sources</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/igo/">WHO originals under CC BY-NC-SA 3.0 IGO</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Teaching adaptation under CC BY-NC-SA 4.0</a>.</p>
-      <p>Country outlines use Natural Earth’s public-domain 1:110m Admin 0 Countries, version 5.1.2. We retained country names, codes and label positions, and rounded the coordinates. Modern boundaries apply to every year. <a href="https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_110m_admin_0_countries.geojson">Original boundaries</a> · <a href="https://www.naturalearthdata.com/about/terms-of-use/">Terms of use</a>.</p>
-      <p>The tour’s relief map uses Natural Earth’s public-domain 1:50m Gray Earth raster, reprojected to Web Mercator and tinted for the locator map. The tour overlays 1:50m Admin 0 Boundary Lines – Land. The optional street map uses © OpenStreetMap contributors. <a href="https://www.naturalearthdata.com/downloads/50m-raster-data/50m-gray-earth/">Relief source</a> · <a href="https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_50m_admin_0_boundary_lines_land.geojson">Land borders</a> · <a href="https://www.openstreetmap.org/copyright">Street map license</a>.</p>
-      <p>Archival images are credited beside each item. Later photographs carry their own dates. <a href="https://github.com/jltobias/JupyterLite-Polio-StoryMaps/blob/main/assets/tour/README.md">Image credits and reuse</a> · <a href="../REFERENCES.md">Historical bibliography</a> · <a href="../data/README.md">Dataset provenance</a>.</p>
+      <p>Lauri D. Thrupp, Helen E. Forester and Jacob A. Brody published the case counts in “Poliomyelitis in the United States, 1957,” <em>Public Health Reports</em>, June 1959. Table 2, page 540, records how surveillance officers classified reports. Both mapped totals match the U.S. totals in the table. <a href="https://stacks.cdc.gov/view/cdc/73206">Public-domain original</a> · <a href="../data/README.md">Data and transcription notes</a>.</p>
+      <p>Made with Natural Earth. Modern state outlines, country borders and shaded relief provide geographic context. Alaska and Hawaii appear as insets in the flat and column views and in their geographic positions on the globe. <a href="https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_50m_admin_1_states_provinces.geojson">State boundaries</a> · <a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth’s public-domain terms</a>.</p>
+      <p>For worldwide observations, consult the original series and its publisher’s terms. <a href="https://www.who.int/data/gho/data/indicators/indicator-details/GHO/poliomyelitis---number-of-reported-cases">WHO Global Health Observatory</a> · <a href="https://ourworldindata.org/grapher/the-number-of-reported-paralytic-polio-cases">WHO and GPEI data via Our World in Data</a>.</p>
+      <p>Original stories, charts and notebooks carry CC0 1.0. Each archival image has its own credit and rights record. <a href="../REUSE.md">Reuse guide</a> · <a href="../assets/tour/README.md">Image credits</a> · <a href="../REFERENCES.md">Historical bibliography</a>.</p>
     </section>
   </main>
   <footer class="site-footer"><a href="https://github.com/jltobias/JupyterLite-Polio-StoryMaps">Project repository</a><a href="../book/">Read the Jupyter Book</a><a href="../lite/lab/index.html">Open JupyterLite Lab</a><a href="#atlas">Back to the atlas ↑</a></footer>

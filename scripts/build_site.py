@@ -13,6 +13,22 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "_site"
 BUILD = ROOT / "_build"
 
+# Publish the teaching files covered by the source records in REUSE.md.
+DATA_FILES = ("data/us_polio_cases.csv", "data/us_state_polio_cases.csv", "data/README.md")
+RIGHTS_FILES = ("LICENSE", "REUSE.md", "LICENSES/CC0-1.0.txt")
+ASSET_FILES = (
+    "assets/polio-atlas-cover.jpg", "assets/polio-timeline-splash.svg", "assets/tour-basemap.webp",
+    "assets/tour/README.md", "assets/tour/underwood-1789.jpg", "assets/tour/heine-1856.jpg",
+    "assets/tour/new-york-1916.png", "assets/tour/salk-vial.jpg",
+)
+
+
+def copy_files(paths, destination):
+    for path in paths:
+        target = destination / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(ROOT / path, target)
+
 
 def build_lab(project, output):
     files = project / "files"
@@ -24,9 +40,7 @@ def build_lab(project, output):
             "display_name": "Python (Pyodide)", "language": "python", "name": "python"
         }
         (notebooks / source.name).write_text(json.dumps(notebook), encoding="utf-8")
-    shutil.copytree(ROOT / "data", files / "data")
-    (files / "storymap").mkdir()
-    shutil.copy2(ROOT / "storymap/countries.geojson", files / "storymap")
+    copy_files((*DATA_FILES, *RIGHTS_FILES, "storymap/us-states.geojson"), files)
 
     # Include only the Python kernel, even if the host has unrelated lab extensions.
     extensions = jupyter_path("labextensions", "@jupyterlite", "pyodide-kernel-extension")
@@ -52,9 +66,8 @@ def main():
         ], cwd=ROOT, check=True)
         (work / "_build/html").rename(site / "book")
         build_lab(work / "lite", site / "lite")
-        for folder in ("storymap", "data", "assets"):
-            shutil.copytree(ROOT / folder, site / folder)
-        shutil.copy2(ROOT / "REFERENCES.md", site)
+        shutil.copytree(ROOT / "storymap", site / "storymap")
+        copy_files((*DATA_FILES, *RIGHTS_FILES, *ASSET_FILES, "REFERENCES.md"), site)
         (site / ".nojekyll").touch()
         (site / "index.html").write_text(
             '<!doctype html><html lang="en"><meta charset="utf-8">'

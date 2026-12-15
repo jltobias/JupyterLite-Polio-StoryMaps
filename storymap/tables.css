@@ -21,8 +21,8 @@
 .record-heading h2 { font-size: clamp(1.7rem, 3.3vw, 2.65rem); letter-spacing: -.035em; line-height: 1.08; margin: .2rem 0 .65rem; }
 #series-definition, #series-note { color: var(--muted); max-width: 72ch; margin: 0; font-size: .91rem; }
 .record-toolbar { margin: 1.1rem 0 .8rem; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: .6rem 1rem; }
-#entity-control { display: grid; gap: .3rem; max-width: 100%; font-size: .78rem; font-weight: 700; }
-#entity-select { width: 17rem; max-width: 100%; min-height: 2.35rem; padding: .34rem .5rem; background: white; color: var(--ink); font-family: inherit; font-weight: 500; font-size: .92rem; border: 1px solid #8da6a3; border-radius: 3px; }
+#year-control { display: grid; gap: .3rem; max-width: 100%; font-size: .78rem; font-weight: 700; }
+#year-select { width: 17rem; max-width: 100%; min-height: 2.35rem; padding: .34rem .5rem; background: white; color: var(--ink); font-family: inherit; font-weight: 500; font-size: .92rem; border: 1px solid #8da6a3; border-radius: 3px; }
 #series-download, #table-retry { border: 1px solid #96aaa6; border-radius: 3px; padding: .47rem .72rem; font-size: .8rem; font-weight: 650; }
 #series-download { color: var(--teal); text-decoration: none; }
 #series-download:hover, #table-retry:hover { background: #e7efea; }
@@ -38,12 +38,8 @@
 .record-scroll tbody tr:nth-child(even) { background: #f5f6ef; }
 .record-scroll tbody tr:last-child > * { border-bottom: 0; }
 .record-scroll td { position: relative; font-variant-numeric: tabular-nums; }
-.count-bar { position: absolute; inset: 50% 7rem auto .8rem; height: .4rem; transform: translateY(-50%); }
-.count-bar::before { content: ""; display: block; width: var(--share); height: 100%; background: #90b6af; border-radius: 0 2px 2px 0; }
-.count-value { position: relative; }
 .record-footnotes { padding-top: .9rem; }
 #series-note { font-size: .82rem; }
-.scale-note { font-size: .76rem; color: var(--muted); margin: 0 0 .5rem; }
 .record-sources { margin-top: .55rem; display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; font-size: .8rem; }
 @media (max-width: 720px) {
   .history-layout { grid-template-columns: 1fr; gap: 1rem; }
@@ -52,10 +48,24 @@
   #series-nav strong { font-size: .83rem; }
   #series-nav span { font-size: .71rem; }
   .record-scroll td, .record-scroll th { padding-inline: .55rem; }
-  .count-bar { right: 5.7rem; }
 }
 @media (max-width: 490px) {
-  #entity-control { flex: 1 1 8rem; min-width: 0; }
-  #entity-select { width: 100%; }
+  #year-control { flex: 1 1 8rem; min-width: 0; }
+  #year-select { width: 100%; }
   .record-toolbar { gap: .5rem; }
+}
+.series-files { display: grid; gap: .4rem; margin: 1.35rem 0; font-size: .86rem; }
+.series-files h2 { margin-bottom: .1rem; }
+.publisher-series { margin: 2rem 0 0; border-top: 1px solid var(--line); padding-top: .9rem; }
+.publisher-series h2 { margin: 0 0 .45rem; font-size: 1.55rem; }
+.publisher-series p { color: var(--muted); font-size: .9rem; max-width: 72ch; }
+.archive-notice { padding: .7rem 1rem; border-left: 3px solid var(--copper); background: var(--card); }
+.record-scroll thead th:not(:first-child) { text-align: right; }
+.record-scroll tbody th { white-space: normal; }
+.record-scroll th, .record-scroll td { white-space: nowrap; }
+.record-scroll td:nth-child(2) { font-weight: 650; }
+.record-panel { min-width: 0; }
+@media (max-width: 720px) {
+  .series-files { display: flex; align-items: baseline; flex-wrap: wrap; gap: .35rem 1rem; margin-bottom: 0; }
+  .record-scroll { max-width: 100%; }
 }

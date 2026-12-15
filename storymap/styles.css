@@ -76,10 +76,6 @@ h1, h2, h3 { font-family: Georgia, Cambria, serif; font-weight: 500; text-wrap: 
 .story-place dd { margin: .13rem 0 0; font-size: .92rem; font-weight: 650; }
 .story-summary { margin: .78rem 0 1.1rem; font: 1.13rem/1.58 Georgia, Cambria, serif; }
 .case-link { display: inline-block; font-weight: 650; font-size: .85rem; }
-.stop-count { background: #e7efea; border-left: 3px solid var(--teal); padding: .75rem .9rem; margin: 1rem 0 .5rem; }
-.stop-count h2 { margin: 0; font: 700 .71rem/1.3 Inter, "Segoe UI", Arial, sans-serif; color: var(--teal); text-transform: uppercase; letter-spacing: .09em; }
-.stop-count strong { display: block; font: 500 2.1rem/1.2 Georgia, Cambria, serif; font-variant-numeric: tabular-nums; }
-.stop-count p { margin: .15rem 0 0; color: var(--muted); font-size: .76rem; }
 .source-label { margin: 1.3rem 0 .4rem; }
 .stop-sources { list-style: none; margin: 0; padding: 0; }
 .stop-sources li { border-top: 1px solid var(--line); }
@@ -122,11 +118,10 @@ h1, h2, h3 { font-family: Georgia, Cambria, serif; font-weight: 500; text-wrap: 
 #page-title em { display: block; color: var(--teal); font-weight: 400; }
 .intro { max-width: 36ch; color: var(--muted); font-size: 1.03rem; }
 .trend { margin: 1.35rem 0 .9rem; max-width: 18.6rem; padding-top: .6rem; border-top: 1px solid var(--line); }
-.trend figcaption, .chart-dates, .trend-number span { color: var(--muted); font-size: .82rem; }
+.trend figcaption, .trend-number span { color: var(--muted); font-size: .82rem; }
 .trend-number { margin: 0; display: flex; align-items: baseline; gap: .45em; }
 .trend-number strong { font: 500 clamp(2.2rem, 3.6vw, 3.55rem)/1.24 Georgia, serif; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
 #trend-chart { display: block; width: 100%; }
-.chart-dates { display: flex; justify-content: space-between; }
 .chapter-link { display: inline-block; margin: .4rem 0; font-size: .83rem; font-weight: 650; }
 .atlas-panel { min-width: 0; border: 1px solid #b1c1bb; background: var(--card); border-radius: 4px; overflow: hidden; }
 .atlas-heading, .atlas-bar, .year-controls, .view-controls { padding-inline: clamp(.8rem, 2vw, 1.6rem); }

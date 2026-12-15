@@ -1,0 +1,99 @@
+state_code,state,year,cases,paralytic,nonparalytic,unspecified
+AL,Alabama,1956,103,62,41,0
+AZ,Arizona,1956,127,65,61,1
+AR,Arkansas,1956,222,146,76,0
+CA,California,1956,2126,1356,770,0
+CO,Colorado,1956,158,87,68,3
+CT,Connecticut,1956,83,30,53,0
+DE,Delaware,1956,29,11,18,0
+DC,District of Columbia,1956,11,7,4,0
+FL,Florida,1956,364,103,169,92
+GA,Georgia,1956,187,101,85,1
+ID,Idaho,1956,110,63,31,16
+IL,Illinois,1956,1957,1148,792,17
+IN,Indiana,1956,410,234,176,0
+IA,Iowa,1956,580,45,491,44
+KS,Kansas,1956,185,0,0,185
+KY,Kentucky,1956,196,84,112,0
+LA,Louisiana,1956,608,414,194,0
+ME,Maine,1956,20,14,6,0
+MD,Maryland,1956,113,90,23,0
+MA,Massachusetts,1956,100,48,52,0
+MI,Michigan,1956,656,308,348,0
+MN,Minnesota,1956,165,78,87,0
+MS,Mississippi,1956,294,184,75,35
+MO,Missouri,1956,414,191,220,3
+MT,Montana,1956,55,38,17,0
+NE,Nebraska,1956,192,58,126,8
+NV,Nevada,1956,36,13,6,17
+NH,New Hampshire,1956,16,3,12,1
+NJ,New Jersey,1956,202,91,111,0
+NM,New Mexico,1956,84,37,21,26
+NY,New York,1956,754,384,369,1
+NC,North Carolina,1956,315,179,136,0
+ND,North Dakota,1956,41,13,27,1
+OH,Ohio,1956,578,313,262,3
+OK,Oklahoma,1956,220,93,94,33
+OR,Oregon,1956,159,78,81,0
+PA,Pennsylvania,1956,224,100,60,64
+RI,Rhode Island,1956,9,2,7,0
+SC,South Carolina,1956,113,46,67,0
+SD,South Dakota,1956,37,8,28,1
+TN,Tennessee,1956,163,103,60,0
+TX,Texas,1956,1359,736,571,52
+UT,Utah,1956,227,145,24,58
+VT,Vermont,1956,22,12,10,0
+VA,Virginia,1956,237,151,86,0
+WA,Washington,1956,192,98,93,1
+WV,West Virginia,1956,113,60,48,5
+WI,Wisconsin,1956,538,263,270,5
+WY,Wyoming,1956,36,18,17,1
+AL,Alabama,1957,59,49,10,0
+AZ,Arizona,1957,40,22,18,0
+AR,Arkansas,1957,50,25,25,0
+CA,California,1957,673,294,379,0
+CO,Colorado,1957,49,26,22,1
+CT,Connecticut,1957,38,13,25,0
+DE,Delaware,1957,5,1,4,0
+DC,District of Columbia,1957,75,66,9,0
+FL,Florida,1957,134,39,57,38
+GA,Georgia,1957,93,71,10,12
+ID,Idaho,1957,23,6,7,10
+IL,Illinois,1957,307,161,145,1
+IN,Indiana,1957,160,87,73,0
+IA,Iowa,1957,78,21,57,0
+KS,Kansas,1957,53,18,35,0
+KY,Kentucky,1957,107,68,39,0
+LA,Louisiana,1957,169,74,95,0
+ME,Maine,1957,8,4,4,0
+MD,Maryland,1957,40,33,7,0
+MA,Massachusetts,1957,25,11,14,0
+MI,Michigan,1957,498,121,377,0
+MN,Minnesota,1957,66,34,32,0
+MS,Mississippi,1957,83,30,38,15
+MO,Missouri,1957,122,60,62,0
+MT,Montana,1957,12,5,5,2
+NE,Nebraska,1957,77,29,45,3
+NV,Nevada,1957,4,1,3,0
+NH,New Hampshire,1957,11,1,10,0
+NJ,New Jersey,1957,81,29,52,0
+NM,New Mexico,1957,50,19,10,21
+NY,New York,1957,196,107,89,0
+NC,North Carolina,1957,233,52,181,0
+ND,North Dakota,1957,17,7,7,3
+OH,Ohio,1957,229,122,101,6
+OK,Oklahoma,1957,121,35,80,6
+OR,Oregon,1957,50,29,21,0
+PA,Pennsylvania,1957,41,23,18,0
+RI,Rhode Island,1957,0,0,0,0
+SC,South Carolina,1957,128,66,41,21
+SD,South Dakota,1957,42,18,14,10
+TN,Tennessee,1957,160,68,92,0
+TX,Texas,1957,734,369,365,0
+UT,Utah,1957,33,12,10,11
+VT,Vermont,1957,5,4,1,0
+VA,Virginia,1957,107,69,38,0
+WA,Washington,1957,22,19,3,0
+WV,West Virginia,1957,57,39,18,0
+WI,Wisconsin,1957,108,35,73,0
+WY,Wyoming,1957,12,7,5,0
