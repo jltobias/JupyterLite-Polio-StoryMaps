@@ -1,4 +1,4 @@
-﻿/* The tour and the annual case atlas have independent time controls. */
+/* The tour and the annual case atlas have independent time controls. */
 (() => {
   'use strict';
   const el = id => document.getElementById(id);
@@ -15,7 +15,7 @@
     r3: 'https://www.who.int/news-room/fact-sheets/detail/poliomyelitis',
     r4: 'https://polioeradication.org/wp-content/uploads/2022/06/Polio-Eradication-Strategy-2022-2026-Delivering-on-a-Promise.pdf',
     r6: 'https://doi.org/10.1126/science.109.2822.85',
-    r7: 'https://doi.org/10.1001/jama.1953.02940130001001',
+    r7: 'https://doi.org/10.1001/jama.1953.13.1081',
     r8: 'https://doi.org/10.1001/jama.1955.02960140028004',
     r9: 'https://doi.org/10.1093/aje/kwq320',
     r10: 'https://doi.org/10.1146/annurev.micro.58.030603.123625',
@@ -37,6 +37,11 @@
     const a = document.createElement('a');
     a.textContent = label;
     a.href = url;
+    if (/(^|\.)(cdc|atsdr|hhs)\.gov$/i.test(a.hostname)) {
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.title = 'Opens in a new tab';
+    }
     return a;
   }
 
@@ -52,6 +57,8 @@
     const credit = el('tour-credit');
     const imageLink = el('tour-image-link');
     figure.hidden = true;
+    imageLink.hidden = false;
+    el('tour-image-status').hidden = true;
     figure.classList.remove('portrait-media', 'wide-media');
     img.onload = null;
     img.onerror = null;
@@ -67,13 +74,18 @@
       figure.hidden = false;
     };
     img.alt = asset.alt;
-    img.onerror = () => { figure.hidden = true; };
+    img.onerror = () => {
+      imageLink.hidden = true;
+      el('tour-image-status').hidden = false;
+      figure.hidden = false;
+    };
     imageLink.href = asset.src;
     imageLink.setAttribute('aria-label', `Open full-size image. ${asset.alt}`);
     img.src = asset.src;
     el('tour-caption').textContent = asset.caption;
     credit.textContent = asset.credit;
-    if (asset.sourceUrl) credit.append(' · ', link('Image source', asset.sourceUrl));
+    if (asset.sourceUrl) credit.append(' · ', link('Collection record', asset.sourceUrl));
+    if (asset.fileUrl) credit.append(' · ', link('Original image file', asset.fileUrl));
     if (asset.licenseUrl) credit.append(' · ', link(asset.license, asset.licenseUrl));
     else if (asset.license) credit.append(` · ${asset.license}`);
   }
@@ -82,7 +94,7 @@
     const sources = el('stop-sources');
     sources.replaceChildren();
     for (const ref of stop.references) {
-      const url = ref.url || references[ref.id.split('-')[0]] || `../REFERENCES.md#${ref.id}`;
+      const url = ref.url || references[ref.id.split('-')[0]] || `https://github.com/jltobias/JupyterLite-Polio-StoryMaps/blob/main/REFERENCES.md#${ref.id}`;
       const item = document.createElement('li');
       item.append(link(ref.label, url));
       sources.append(item);
@@ -164,7 +176,7 @@
 
   async function restoreLocation() {
     const section = location.hash === '#country-table' ? '#state-table' : location.hash;
-    if (['#atlas','#state-table','#sources'].includes(section)) {
+    if (['#atlas','#state-table','#sources','#map-credits'].includes(section)) {
       if (document.fullscreenElement === shell) await document.exitFullscreen();
       shell.classList.remove('is-expanded');
       updateFullscreen();
@@ -270,7 +282,7 @@
     L.control.zoom({position:'bottomright'}).addTo(map);
     const outlines = L.layerGroup().addTo(map);
     L.imageOverlay('../assets/tour-basemap.webp', bounds, {pane:'tilePane', interactive:false,
-      attribution:'Made with <a href="https://www.naturalearthdata.com/downloads/50m-raster-data/50m-gray-earth/">Natural Earth</a>'}).addTo(outlines);
+      attribution:'Made with <a href="#map-credits">Natural Earth · map credits</a>'}).addTo(outlines);
     addPins();
     showSelectedPoint();
     if (window.ResizeObserver) new ResizeObserver(() => map.invalidateSize({pan:false})).observe(el('map'));

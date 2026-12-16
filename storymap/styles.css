@@ -44,6 +44,7 @@ button { color: inherit; }
 .tour-band { min-width: 0; background: var(--night); color: #f7f4ec; padding: .75rem var(--gutter) .72rem; border-bottom: 1px solid #547177; }
 .timeline-heading { display: flex; align-items: baseline; gap: .8rem; }
 .timeline-heading .kicker { color: #9dc6c3; }
+#timeline-scale { margin: .26rem 0 0; font-size: .71rem; color: #bbd2ce; }
 #tour-year { font: 500 clamp(1.4rem, 2vw, 1.9rem)/1.1 Georgia, Cambria, serif; white-space: nowrap; }
 #tour-current-title { color: #c2d1d0; font-size: .8rem; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .timeline-extent { color: #abc4c3; margin-left: auto; font-size: .72rem; font-variant-numeric: tabular-nums; letter-spacing: .12em; white-space: nowrap; }

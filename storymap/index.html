@@ -30,8 +30,9 @@
             <span class="timeline-extent">1789 <span aria-hidden="true">—</span> 2026</span>
           </div>
           <label class="sr-only" for="tour-slider">Choose a historical stop in chronological order</label>
-          <input type="range" id="tour-slider" min="0" max="16" value="0" step="1">
+          <input type="range" id="tour-slider" min="0" max="16" value="0" step="1" aria-describedby="timeline-scale">
           <div class="event-strip" id="tour-strip" role="group" aria-label="Tour stops"></div>
+          <p id="timeline-scale">Each step advances one milestone. The years between milestones vary.</p>
         </nav>
         <div class="tour-workspace">
           <article class="tour-story" aria-labelledby="story-title">
@@ -41,7 +42,7 @@
               <h1 id="story-title" tabindex="-1">An early clinical description</h1>
               <figure class="tour-photo" id="tour-photo" hidden>
                 <a id="tour-image-link"><img id="tour-image" alt=""></a>
-                <figcaption><span id="tour-caption"></span><span id="tour-credit"></span></figcaption>
+                <figcaption><span id="tour-image-status" hidden>Image unavailable. </span><span id="tour-caption"></span><span id="tour-credit"></span></figcaption>
               </figure>
               <dl class="story-place"><dt class="kicker">Location</dt><dd id="stop-place"></dd></dl>
               <p class="story-summary" id="stop-summary"></p>
@@ -103,7 +104,8 @@
         <p class="view-note" id="column-note" hidden>Column height follows the square root of the case count. The scale stays fixed across years.</p>
         <ul class="legend" aria-label="Reported case counts" id="case-legend"></ul>
         <div class="year-controls"><label for="case-year">Year <output for="case-year" id="year-label">1956</output></label><input id="case-year" type="range" min="1956" max="1957" value="1956"></div>
-        <p class="atlas-note">Counts include paralytic, nonparalytic and unspecified reports. Hatching identifies Alaska and Hawaii, territories outside these totals. Counts reflect both population size and reporting practices. <a href="https://stacks.cdc.gov/view/cdc/73206">Federal source, table 2</a> · <a href="tables.html?series=us-states">View the breakdown</a>.</p>
+        <p class="atlas-note">Counts include paralytic, nonparalytic and unspecified reports. Hatching identifies Alaska and Hawaii, territories outside these totals. Counts reflect both population size and reporting practices. <a href="#map-credits">Map sources and rights</a> · <a href="tables.html?series=us-states">View the breakdown</a>.</p>
+        <p class="atlas-note"><strong>Source credit.</strong> National Office of Vital Statistics, as published by Thrupp, Forester and Brody in <a href="https://stacks.cdc.gov/view/cdc/73206/cdc_73206_DS1.pdf#page=6" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">table 2 (1959), available free from CDC</a>. Use of these data and links implies no endorsement by CDC, ATSDR, HHS or the U.S. government.</p>
         <p id="atlas-status" role="status">Loading the case series…</p>
       </section>
     </div>
@@ -114,8 +116,12 @@
     </details>
     </section>
     <section class="sources" id="sources"><p class="eyebrow">Sources and attribution</p><h2>Reading the atlas</h2>
-      <p>Lauri D. Thrupp, Helen E. Forester and Jacob A. Brody published the case counts in “Poliomyelitis in the United States, 1957,” <em>Public Health Reports</em>, June 1959. Table 2, page 540, records how surveillance officers classified reports. Both mapped totals match the U.S. totals in the table. <a href="https://stacks.cdc.gov/view/cdc/73206">Public-domain original</a> · <a href="../data/README.md">Data and transcription notes</a>.</p>
-      <p>Made with Natural Earth. Modern state outlines, country borders and shaded relief provide geographic context. Alaska and Hawaii appear as insets in the flat and column views and in their geographic positions on the globe. <a href="https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_50m_admin_1_states_provinces.geojson">State boundaries</a> · <a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth’s public-domain terms</a>.</p>
+      <p>Lauri D. Thrupp, Helen E. Forester and Jacob A. Brody published the case counts in “Poliomyelitis in the United States, 1957,” <em>Public Health Reports</em>, June 1959. Table 2, page 540, records how surveillance officers classified reports. Both mapped totals match the U.S. totals in the table. <a href="https://stacks.cdc.gov/view/cdc/73206" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">Public-domain original</a> · <a href="../data/README.md">Data and transcription notes</a>.</p>
+      <div id="map-credits">
+        <h3>Map sources and rights</h3>
+        <p>Made with Natural Earth, public-domain vector and raster data. The case atlas joins 1956 and 1957 reports to modern state outlines. Alaska and Hawaii appear as insets in the flat and column views and in their geographic positions on the globe. The vector files are from edition 5.1.2. <a href="https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_50m_admin_1_states_provinces.geojson">1:50m state outlines</a> · <a href="https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_110m_admin_0_countries.geojson">1:110m countries</a>.</p>
+        <p>The tour’s locator map uses a tinted, reprojected Gray Earth raster and modern land borders. Its pins mark approximate historical places. <a href="https://www.naturalearthdata.com/downloads/50m-gray-earth/50m-gray-earth-with-shaded-relief-and-water/">1:50m Gray Earth relief</a> · <a href="https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_50m_admin_0_boundary_lines_land.geojson">1:50m land borders</a> · <a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth’s rights statement</a> · <a href="../cartography/README.md">Original files and map processing notes</a>.</p>
+      </div>
       <p>For worldwide observations, consult the original series and its publisher’s terms. <a href="https://www.who.int/data/gho/data/indicators/indicator-details/GHO/poliomyelitis---number-of-reported-cases">WHO Global Health Observatory</a> · <a href="https://ourworldindata.org/grapher/the-number-of-reported-paralytic-polio-cases">WHO and GPEI data via Our World in Data</a>.</p>
       <p>Original stories, charts and notebooks carry CC0 1.0. Each archival image has its own credit and rights record. <a href="../REUSE.md">Reuse guide</a> · <a href="../assets/tour/README.md">Image credits</a> · <a href="../REFERENCES.md">Historical bibliography</a>.</p>
     </section>

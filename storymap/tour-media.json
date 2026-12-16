@@ -6,7 +6,8 @@
     "credit": "Michael Underwood · Wellcome Collection",
     "sourceUrl": "https://wellcomecollection.org/works/eufyy5ts/items?canvas=7",
     "license": "Public Domain Mark",
-    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "fileUrl": "https://iiif.wellcomecollection.org/image/b28771254_0001_0007.jp2/full/571,1024/0/default.jpg"
   },
   "heine": {
     "src": "../assets/tour/heine-1856.jpg",
@@ -14,8 +15,9 @@
     "caption": "Christian Pfann made this portrait of Jakob Heine in 1856, sixteen years after Heine's study.",
     "credit": "Christian Pfann · Wikimedia Commons",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jakob_Heine.jpg",
-    "license": "Public domain",
-    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Jakob_Heine.jpg#Licensing"
+    "license": "Public domain (see jurisdiction notes)",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Jakob_Heine.jpg#Licensing",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/4/46/Jakob_Heine.jpg"
   },
   "epidemic": {
     "src": "../assets/tour/new-york-1916.png",
@@ -24,16 +26,18 @@
     "credit": "Department of Health of New York City · Wikimedia Commons",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:1916_New_York_polio_epidemic_chart.png",
     "license": "U.S. public domain",
-    "licenseUrl": "https://commons.wikimedia.org/wiki/File:1916_New_York_polio_epidemic_chart.png#Licensing"
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:1916_New_York_polio_epidemic_chart.png#Licensing",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fa/1916_New_York_polio_epidemic_chart.png"
   },
   "salk": {
     "src": "../assets/tour/salk-vial.jpg",
     "alt": "A museum photograph of three labeled glass vaccine vials alongside a syringe.",
     "caption": "Vials from Salk's early vaccine tests. The Smithsonian dates the vaccine to 1952, before the national field trial.",
-    "credit": "Smithsonian National Museum of American History · Gift of The National Foundation for Infantile Paralysis",
+    "credit": "Smithsonian National Museum of American History · NMAH-2005-2469 · Gift of The National Foundation for Infantile Paralysis",
     "sourceUrl": "https://access.si.edu/object/nmah_874831",
     "license": "CC0",
-    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "fileUrl": "https://ids.si.edu/ids/deliveryService?id=NMAH-2005-2469"
   },
   "gpei": {
     "externalLabel": "Archival photograph of the 2011 Geneva polio discussion with Margaret Chan and Bill Gates",

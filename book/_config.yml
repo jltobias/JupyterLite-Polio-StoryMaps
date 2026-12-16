@@ -12,6 +12,7 @@ html:
   extra_footer: >-
     Original teaching materials are dedicated under CC0 1.0.
     <a href="https://github.com/jltobias/JupyterLite-Polio-StoryMaps/blob/main/REUSE.md">Reuse guide and source rights</a>
+    · <a href="https://jltobias.github.io/JupyterLite-Polio-StoryMaps/book/_static/licenses/index.html">Book software notices</a>
 sphinx:
   config:
     html_show_copyright: false

@@ -8,20 +8,22 @@
   const series = {
     [stateSeries]: {
       title: 'Cases by state', period: '1956 and 1957',
-      definition: 'The federal reporting table gives case counts by paralytic status for the 48 states then in the Union and the District of Columbia.',
+      definition: 'The National Office of Vital Statistics recorded case counts by paralytic status for the 48 states then in the Union and the District of Columbia.',
       note: 'The source places Alaska, Hawaii and Puerto Rico outside these totals. “Unspecified” means the report gave no paralytic status. For example, Kansas recorded all its 1956 cases in that category.',
       file: 'us_state_polio_cases.csv', download: 'Download full state CSV',
       source: 'https://stacks.cdc.gov/view/cdc/73206/cdc_73206_DS1.pdf#page=6',
+      citation: 'Thrupp, Forester & Brody (1959), table 2, p. 540',
       terms: 'https://stacks.cdc.gov/view/cdc/73206',
       headings: ['Reporting area', 'All reported', 'Paralytic', 'Nonparalytic', 'Unspecified']
     },
     'us-notifications': {
       title: 'U.S. polio notifications', period: '1940–1976 · selected years',
-      definition: 'State health departments reported these national totals. Table 65 of Health, United States, 1978 records every fifth year through 1960, then every year through 1976.',
+      definition: 'The National Center for Health Statistics and the National Center for Health Services Research published these national notifications in Health, United States, 1978. Table 65 covers every fifth year through 1960, then every year through 1976.',
       note: 'The published table combines all reported statuses. It marks 1955 as the year immunization became generally available. Omitted years have no observation in this series.',
       file: 'us_polio_cases.csv', download: 'Download national CSV',
       source: 'https://stacks.cdc.gov/view/cdc/52070/cdc_52070_DS1.pdf#page=260',
-      terms: 'https://www.cdc.gov/nchs/products/citations.htm', headings: ['Year', 'Polio notifications']
+      citation: 'Health, United States, 1978, table 65, p. 249',
+      terms: 'https://stacks.cdc.gov/view/cdc/52070', headings: ['Year', 'Polio notifications']
     }
   };
   const international = {
@@ -117,6 +119,7 @@
     get('series-definition').textContent = config.definition;
     get('series-note').textContent = config.note;
     get('series-source').href = config.source;
+    get('series-source').textContent = config.citation;
     get('series-terms').href = config.terms;
     const download = get('series-download');
     download.textContent = config.download;
