@@ -5,6 +5,8 @@ These notices accompany the JavaScript, CSS, fonts and icons distributed with th
 | Component in the book | Attribution and applicable notice |
 | --- | --- |
 | Bootstrap 5.3.3, layout styles and JavaScript | The Bootstrap Authors, MIT. [Full notice](bootstrap-5.3.3.txt) · [Upstream release](https://github.com/twbs/bootstrap/tree/v5.3.3) |
+| RFS 10.0.0, responsive CSS in Bootstrap | Martijn Cuppens, MIT. The SCSS in the theme’s source map matches the 10.0.0 source. [Full notice](rfs-10.0.0.txt) · [Upstream source](https://github.com/twbs/rfs/blob/v10.0.0/scss.scss) |
+| Normalize.css, adapted by Bootstrap Reboot | Nicolas Gallagher and Jonathan Neal, MIT. Bootstrap identifies its Reboot styles as an adaptation of Normalize.css. [Full notice](normalize-css.txt) · [Bootstrap’s source credit](https://github.com/twbs/bootstrap/blob/v5.3.3/scss/_reboot.scss) |
 | Popper Core 2.11.8, positioning code in `bootstrap.js` | Federico Zivolo, MIT. [Full notice](popper-core-2.11.8.txt) · [Upstream package](https://www.npmjs.com/package/@popperjs/core/v/2.11.8) |
 | compare-versions 5.0.3, the theme’s version switcher | Ole Michelsen, MIT. [Full notice](compare-versions-5.0.3.txt) · [Upstream package](https://www.npmjs.com/package/compare-versions/v/5.0.3) |
 | Font Awesome Free 6.5.2, the theme’s icons, fonts, JavaScript and CSS | Fonticons, Inc. The icons in SVG or JavaScript form carry CC BY 4.0, font files carry SIL OFL 1.1, and code carries MIT. The theme bundles these files for display and navigation. [Full upstream notice](fontawesome-free-6.5.2.txt) · [CC BY 4.0 legal code](CC-BY-4.0.txt) · [Upstream release](https://github.com/FortAwesome/Font-Awesome/tree/6.5.2) |
